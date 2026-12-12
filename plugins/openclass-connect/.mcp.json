@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "openclass-courses": {
+      "type": "http",
+      "url": "https://open-classes.com/api/agent/mcp",
+      "scopes": [
+        "courses.read",
+        "courses.propose"
+      ]
+    }
+  }
+}

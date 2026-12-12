@@ -1,12 +1,34 @@
-# OpenClass Course
+# OpenClass Plugins
 
-[下载插件 / Download ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/latest/download/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
+| 插件 | 用途 | 客户端 |
+| --- | --- | --- |
+| [Agent的自动管理](plugins/openclass-connect/README.md) | 本人登录并选择一套课，让 Agent 查课、修正私有副本、向原作者提 PR | Codex |
+| [OpenClass Course](#openclass-course) | 从教材制作本地课程文件和教学问答 | Codex、Claude Code |
+
+## Agent的自动管理 · Remote course collaboration
+
+```sh
+codex plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plugin.git
+codex plugin add openclass-connect@openclass-plugins
+```
+
+已有这个 Git 插件源时，先运行 `codex plugin marketplace upgrade openclass-plugins`，再执行上面第二行。安装后在 Codex 连接 `openclass-courses`，或由本人运行 `codex mcp login openclass-courses`。在 OpenClass 官网亲自登录、选课并确认权限。默认只读，允许修订后才能保存到私有副本并向作者发起课程 PR。
+
+> 核对我授权的课里第 8 节的公式，先给我看原文、依据和修改建议。
+
+[协作插件安装与使用 / Setup and examples](plugins/openclass-connect/README.md) · [权限说明 / Privacy](plugins/openclass-connect/PRIVACY.md) · [管理授权 / Manage access](https://open-classes.com/auth/agent-access)
+
+In Codex, connect the server and personally sign in to OpenClass. Choose one course and approve access. You can review text and math, save corrections in a private fork and propose one lesson per PR. The course author decides whether to merge.
+
+## OpenClass Course
+
+[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/latest/download/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
 
 用 Codex 或 Claude Code 把你有权使用的教材、讲义和练习做成可编辑的 OpenClass 课程。每课有完整板书、逐段讲解、难点追问和总结。已有课程可查看分支上的教学顺序，也能导出跨 Agent 使用的交换包。
 
 Build editable OpenClass courses from your own teaching materials. The plugin includes a skill for authoring interactive boards, inspecting RIDOC teaching sequences and exporting Agent Packages. Install it from this GitHub repository using your client's plugin commands.
 
-## 1 · 安装 / Install
+## 1 · 安装制课插件 / Install OpenClass Course
 
 先装好 Git 和你要用的客户端，打开终端，只运行对应的一行。支持 macOS、Linux 和 Windows 的 WSL2 环境。插件使用本地命令，需要带有 `plugin` 子命令的客户端。可先用 `codex plugin --help` 或 `claude plugin --help` 检查。
 
@@ -72,4 +94,4 @@ Local scripts save outputs on your machine. Your host agent and model may proces
 
 ## Development
 
-Run `python3 tests/catalogs.py` to verify both catalogs. For the end-to-end test, run `python3 plugins/openclass/skills/openclass-course/scripts/course.py setup`, then `python3 tests/smoke.py`. Tests build a synthetic PDF-based lesson with a slider, reopen it, inspect its teaching steps and verify conversion. No learner files or credentials are included.
+Run `python3 tests/catalogs.py` to verify both catalogs and the remote plugin package. For the end-to-end test, run `python3 plugins/openclass/skills/openclass-course/scripts/course.py setup`, then `python3 tests/smoke.py`. Tests build a synthetic PDF-based lesson with a slider, reopen it, inspect its teaching steps and verify conversion. No learner files or credentials are included.
