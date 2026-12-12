@@ -52,7 +52,7 @@ endpoint = "https://open-classes.com/api/agent/mcp"
 # Server-side OAuth discovery is used by the portable loader. No bundled credentials or arbitrary URLs.
 assert remote["mcpServers"] == {"openclass-courses": {"type": "streamable-http", "url": endpoint}}
 assert read(agent / ".mcp.json") == {"mcpServers": {"openclass-courses": {
-    "type": "http", "url": endpoint, "scopes": ["courses.read", "courses.propose"]}}}
+    "type": "http", "url": endpoint, "scopes": ["courses.read", "courses.propose", "courses.review", "courses.merge"]}}}
 for path in agent.rglob("*"):
     assert not path.is_symlink()
     if path.is_file():
@@ -64,7 +64,8 @@ print("Codex connector manifests and permissions verified.")
 # Keep the course workflow discoverable without giving an agent sign-in or merge actions.
 instructions = (agent / "skills/openclass-connect/SKILL.md").read_text(encoding="utf-8")
 for name in ("list_courses", "get_course", "read_lesson", "list_discussions", "preview_correction",
-             "save_correction", "preview_component", "save_component", "compare_pr", "submit_pr", "revise_pr"):
+             "save_correction", "preview_component", "save_component", "compare_pr", "submit_pr", "revise_pr","review_pr","approve_pr","reject_pr","merge_pr"):
     assert f"`{name}`" in instructions, name
 assert "repository_id" in instructions and "expected_pr_revision" in instructions
-assert "禁止替作者合并" in instructions and "禁止替用户运行登录命令" in instructions
+assert "禁止替用户运行登录命令" in instructions
+assert all(field in instructions for field in ("can_review","can_merge","accepted_lesson_ids","approval_id","expected_target_revision"))
