@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openclass-connect",
+  "version": "1.1.0",
+  "description": "经本人在 OpenClass 官网登录和授权后，查看一套课程、板书、学习历史与讨论，在私有副本修订板书并提交课程 PR。",
+  "homepage": "https://open-classes.com/",
+  "author": {
+    "name": "Qianhao-Li"
+  },
+  "keywords": [
+    "OpenClass",
+    "课程",
+    "RIDOC",
+    "Issue",
+    "PR",
+    "课程审阅"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Agent的自动管理",
+        "shortDescription": "检查 OpenClass 课程、修改副本并提交 PR",
+        "longDescription": "请本人在 OpenClass 登录并选择一套课程。可阅读目录、板书、问答、Issue 和 PR。默认只读，单独授权后可修改副本中的文本和公式，预览差异并发起 PR。作者决定是否合并。",
+        "category": "Education & Research",
+        "developerName": "Qianhao-Li",
+        "websiteURL": "https://open-classes.com/",
+        "logo": "./assets/logo-light.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/book-light.png",
+        "composerIconDark": "./assets/book-dark.png",
+        "capabilities": [],
+        "defaultPrompt": [
+          "检查已授权课程的第 8 节，列出可复核的错误和修改建议，先不保存。",
+          "核对当前课节的公式，修正明确的错误，在私有副本保存后向原作者提交 PR。",
+          "汇总这套课程的未解决 Issue 和 PR，并附上相关链接。"
+        ],
+        "privacyPolicyURL": "https://github.com/Qianhao-Li/openclass-course-plugin/blob/main/plugins/openclass-connect/PRIVACY.md",
+        "termsOfServiceURL": "https://open-classes.com/terms",
+        "supportURL": "https://github.com/Qianhao-Li/openclass-course-plugin/issues"
+      }
+    }
+  },
+  "repository": "https://github.com/Qianhao-Li/openclass-course-plugin",
+  "license": "MIT"
+}

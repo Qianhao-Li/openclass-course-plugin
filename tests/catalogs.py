@@ -1,4 +1,4 @@
-"""Verify that the two public catalogs and all client manifests describe one plugin."""
+"""Verify both public catalogs and validate the separate Codex course connector."""
 from pathlib import Path
 import json
 
@@ -25,4 +25,38 @@ for icon in ["logo", "logoDark", "composerIcon", "composerIconDark"]:
 skill = plugin / "skills/openclass-course"
 assert "name: openclass-course" in (skill / "SKILL.md").read_text()
 assert (skill / "scripts/course.py").is_file()
-print("Both catalogs point to the same plugin and version.")
+print("Both catalogs point to the same OpenClass Course release.")
+
+agents = [p for p in codex["plugins"] if p["name"] == "openclass-connect"]
+assert len(agents) == 1
+assert agents[0]["source"] == {"source": "local", "path": "./plugins/openclass-connect"}
+assert agents[0]["policy"] == {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
+agent = root / agents[0]["source"]["path"]
+manifest = read(agent / "plugin.json")
+overlay = read(agent / ".codex-plugin/plugin.json")
+assert manifest["name"] == "openclass-connect"
+assert manifest["license"] == "MIT"
+assert (agent / "LICENSE").read_bytes() == (root / "LICENSE").read_bytes()
+assert all(overlay[k] == manifest[k] for k in ("name", "version", "license", "repository", "author"))
+assert "email" not in manifest["author"]
+ui = manifest["extensions"]["com.openai"]["interface"]
+assert ui == overlay["interface"] and ui["displayName"] == "Agent的自动管理"
+assert len(ui["shortDescription"]) <= 30
+for icon in ["logo", "logoDark", "composerIcon", "composerIconDark"]:
+    assert (agent / ui[icon]).read_bytes() == (plugin / ui[icon]).read_bytes()
+assert overlay["mcpServers"] == "./.mcp.json" and overlay["skills"] == "./skills/"
+assert "name: openclass-connect" in (agent / "skills/openclass-connect/SKILL.md").read_text(encoding="utf-8")
+remote = read(agent / "mcp.json")
+assert remote["$schema"] == "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+endpoint = "https://open-classes.com/api/agent/mcp"
+# Server-side OAuth discovery is used by the portable loader. No bundled credentials or arbitrary URLs.
+assert remote["mcpServers"] == {"openclass-courses": {"type": "streamable-http", "url": endpoint}}
+assert read(agent / ".mcp.json") == {"mcpServers": {"openclass-courses": {
+    "type": "http", "url": endpoint, "scopes": ["courses.read", "courses.propose"]}}}
+for path in agent.rglob("*"):
+    assert not path.is_symlink()
+    if path.is_file():
+        assert path.suffix.lower() in {".json", ".md", ".png"} or path.name == "LICENSE"
+        assert path.name != ".env"
+assert (agent / "README.md").is_file() and (agent / "PRIVACY.md").is_file()
+print("Codex connector manifests and permissions verified.")
