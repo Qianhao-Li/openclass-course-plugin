@@ -12,13 +12,13 @@ codex plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plug
 codex plugin add openclass-connect@openclass-plugins
 ```
 
-已有这个 Git 插件源时，先运行 `codex plugin marketplace upgrade openclass-plugins`，再执行上面第二行。安装后在 Codex 连接 `openclass-courses`，或由本人运行 `codex mcp login openclass-courses`。在 OpenClass 官网亲自登录、选课并确认权限。默认只读，允许修订后才能保存到私有副本并向作者发起课程 PR。作者还可以逐门选择允许 Agent 审核、批准、拒绝或合并。
+已有这个 Git 插件源时，先运行 `codex plugin marketplace upgrade openclass-plugins`，再执行上面第二行。安装后在 Codex 连接 `openclass-courses`，或由本人运行 `codex mcp login openclass-courses`。在 OpenClass 官网亲自登录。课程范围可选仅包含、排除或全选，数量不限。核对清单后本人确认权限。默认只读，允许修订后才能保存到私有副本并向作者发起课程 PR。作者还可以逐门选择允许 Agent 审核、批准、拒绝或合并。
 
 > 在已授权的四门课中各找一处适合交互演示的内容，说明学生该操作什么、能学到什么。先给方案，暂不保存。
 
 [协作插件安装与使用 / Setup and examples](plugins/openclass-connect/README.md) · [权限说明 / Privacy](plugins/openclass-connect/PRIVACY.md) · [管理授权 / Manage access](https://open-classes.com/auth/agent-access)
 
-In Codex, connect the server and personally sign in to OpenClass. Select courses and approve access separately for each. You can review text and math, add interactive exercises in private forks and propose multiple lessons in one PR per course. The owner can also delegate PR review and merging separately for each course.
+In Codex, connect the server and personally sign in to OpenClass. Include, exclude or select all existing courses, then confirm permissions. You can review text and math, add interactive exercises in private forks and propose multiple lessons in one PR per course. The owner can also delegate PR review and merging separately for each course.
 
 ## OpenClass Course
 

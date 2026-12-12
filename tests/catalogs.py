@@ -69,3 +69,5 @@ for name in ("list_courses", "get_course", "read_lesson", "list_discussions", "p
 assert "repository_id" in instructions and "expected_pr_revision" in instructions
 assert "禁止替用户运行登录命令" in instructions
 assert all(field in instructions for field in ("can_review","can_merge","accepted_lesson_ids","approval_id","expected_target_revision"))
+assert "next_offset" in instructions and "仅包含" in instructions and "排除" in instructions
+assert "课程数量不限" in (agent/"README.md").read_text(encoding="utf-8")
