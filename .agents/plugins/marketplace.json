@@ -1,0 +1,20 @@
+{
+  "name": "openclass-plugins",
+  "interface": {
+    "displayName": "OpenClass"
+  },
+  "plugins": [
+    {
+      "name": "openclass",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openclass"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}

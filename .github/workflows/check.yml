@@ -1,0 +1,24 @@
+name: Plugin checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  course:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check both catalogs and plugin metadata
+        run: python3 tests/catalogs.py
+      - name: Install public runtime
+        run: python3 plugins/openclass/skills/openclass-course/scripts/course.py setup
+      - name: Create, reopen and convert a synthetic course
+        run: python3 tests/smoke.py

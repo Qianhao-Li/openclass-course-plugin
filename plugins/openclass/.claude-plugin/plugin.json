@@ -1,0 +1,19 @@
+{
+  "name": "openclass",
+  "description": "Create interactive OpenClass lessons from selected materials, inspect RIDOC teaching sequences and export Agent Packages on your desktop.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Qianhao-Li"
+  },
+  "homepage": "https://open-classes.com/plugin",
+  "repository": "https://github.com/Qianhao-Li/openclass-course-plugin",
+  "license": "MIT",
+  "keywords": [
+    "OpenClass",
+    "RIDOC",
+    "agentpkg",
+    "education",
+    "课程生成",
+    "互动板书"
+  ]
+}

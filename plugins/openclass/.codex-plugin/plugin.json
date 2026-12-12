@@ -1,0 +1,42 @@
+{
+  "name": "openclass",
+  "description": "Create interactive OpenClass lessons from selected materials, inspect RIDOC teaching sequences and export Agent Packages on your desktop.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Qianhao-Li"
+  },
+  "homepage": "https://open-classes.com/plugin",
+  "repository": "https://github.com/Qianhao-Li/openclass-course-plugin",
+  "license": "MIT",
+  "keywords": [
+    "OpenClass",
+    "RIDOC",
+    "agentpkg",
+    "education",
+    "课程生成",
+    "互动板书"
+  ],
+  "interface": {
+    "displayName": "OpenClass Course",
+    "shortDescription": "Build interactive courses",
+    "longDescription": "Turn selected textbooks, notes and practice questions into editable OpenClass courses. Create chapter-by-chapter lessons with interactive boards, worked examples and guided questions. Read an existing RIDOC course in its active learning order or export it as an Agent Package. For educators and independent learners using a desktop with local command execution. Building courses requires Git, Python 3.13+, Node.js 22.19+ and npm on macOS, Linux or WSL2. Initial setup downloads open-source dependencies and Chromium. Course files are saved locally by default.",
+    "category": "Education & Research",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use my notes and practice set to build two OpenClass lessons with interactive boards and worked answers.",
+      "Show the lesson order in my RIDOC course and walk me through the first lesson's active branch.",
+      "Convert this RIDOC course to an Agent Package, keep the original and check the saved teaching sequence."
+    ],
+    "websiteURL": "https://github.com/Qianhao-Li/openclass-course-plugin",
+    "supportURL": "https://github.com/Qianhao-Li/openclass-course-skill/issues",
+    "logo": "./assets/logo-light.png",
+    "logoDark": "./assets/logo-dark.png",
+    "composerIcon": "./assets/book-light.png",
+    "composerIconDark": "./assets/book-dark.png",
+    "privacyPolicyURL": "https://github.com/Qianhao-Li/openclass-course-skill/blob/main/PLUGIN-PRIVACY.md",
+    "termsOfServiceURL": "https://open-classes.com/terms",
+    "developerName": "Qianhao-Li"
+  },
+  "skills": "./skills/",
+  "requires_local_executor": true
+}
