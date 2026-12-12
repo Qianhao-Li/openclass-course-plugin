@@ -15,9 +15,16 @@ codex plugin add openclass-connect@openclass-plugins
 
 1. 在 Codex 的插件或 MCP 设置里连接 `openclass-courses`。如果没有自动出现连接提示，本人可在终端运行 `codex mcp login openclass-courses`。
 2. 核对浏览器地址为 `https://open-classes.com`，本人完成登录。仅确认自己刚发起的连接。不要在对话、Issue 或 PR 里发送密码、验证码、回调链接或凭据。
-3. 选择自己的课程仓库，或者粘贴其他人公开且允许 Fork 的课程项目地址，依次添加并核对每一门，最多 20 门。
-4. 逐门确认作者和课名。每门默认只读，需要修改的课程单独勾选允许修改私有副本和提交 PR。本人拥有的课程还可勾选审核和合并。完成人机验证并亲自确认。
+3. 选择「仅包含这些课程」或「排除这些课程」。可以全选，课程数量不限。搜索后全选会覆盖所有匹配结果，包括其他页。其他作者允许 Fork 的公开课可以通过链接单独添加。
+4. 检查最终授权清单。全选课程默认只读。勾选提案、审核或合并的表头可以为全部适用课程批量授权，也可逐门调整。只有本人拥有的课程可以委托审核与合并。完成人机验证并亲自确认。
 5. 返回 Codex，开始新对话，选择「Agent的自动管理」。先试用第一条只读指令。
+
+## 选择范围
+
+- 只想改四科时，选择「仅包含这些课程」，勾选数学、物理、化学和生物，在授权清单勾选「提案」。
+- 想授权整个仓库中可用的课程时，在搜索框为空时勾选「全选」。以后新增的课程不会自动加入。
+- 想保留少数课程不授权时，选择「排除这些课程」，勾选要保留的课程。切换模式会保留勾选标记并重新计算范围。重新加入的课程恢复只读。
+- 之前授予的权限仍沿用原清单。需要修改时请本人重新连接。每次授权最长一小时，账号的请求频率限制保持不变。
 
 ## 试用
 
@@ -65,7 +72,7 @@ codex plugin add openclass-connect@openclass-plugins
 
 | 工具 | 用途 |
 | --- | --- |
-| `list_courses` | 列出本人选定的课程和各自权限 |
+| `list_courses` | 分页列出本人选定的全部课程及权限，按 next_offset 取下一页 |
 | `get_course` | 查看授权范围、目录、版本和修改权限，按标题查课 |
 | `read_lesson` | 分页查看板书、历史问答、文字与公式位置、交互组件和插入位置 |
 | `list_discussions` | 读取该项目的 Issue、PR 和讨论 |
@@ -89,6 +96,6 @@ codex plugin add openclass-connect@openclass-plugins
 
 ## English
 
-Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in at OpenClass, select up to 20 eligible courses and set permissions for each. The default is read-only. Permission expires within one hour.
+Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in at OpenClass, include or exclude individual courses, or select all current eligible courses. There is no course count limit. Only courses in the confirmed selection are included. Additional permissions can be set in bulk or individually. The default is read-only. Permission expires within one hour.
 
 Preview corrections, sliders, moving points, graphs, zoomable curves or quizzes. Save requested edits to a private fork. Compare all changes before sending one proposal per course. A batch covers 2 to 50 changed lessons in the main branch of a direct original-language fork. Reviewers can interact with the proposal. Owners can delegate review and merge separately. Review allows approving selected lessons or rejecting and closing the entire PR. Merge applies only an exact approval. With both permissions the agent can handle the full workflow, including the owner’s submissions. Reconnect personally to select new permissions. [Data and access](PRIVACY.md)

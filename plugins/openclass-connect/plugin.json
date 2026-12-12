@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openclass-connect",
-  "version": "1.3.0",
-  "description": "本人登录 OpenClass 并逐门授权。Agent 可修订副本、投稿，课程作者可独立委托审核、批准、拒绝和合并 PR。",
+  "version": "1.4.0",
+  "description": "登录 OpenClass 后，按课程选择仅包含、排除或全选，课程数量不限。按授权检查、修订、提交、审核和合并课程 PR。",
   "homepage": "https://open-classes.com/",
   "author": {
     "name": "Qianhao-Li"
@@ -20,7 +20,7 @@
       "interface": {
         "displayName": "Agent的自动管理",
         "shortDescription": "按授权修订 OpenClass 课程、审核和合并 PR",
-        "longDescription": "本人登录后逐门选择权限，默认只读。提案权限允许编辑私有副本和提交 PR。仅课程所有者可授予审核或合并权限，分别控制批准、拒绝和原课写入。两项同时授予时，可按任务要求自动审核并合并已批准的课节，包括自己的投稿。",
+        "longDescription": "本人在 OpenClass 官网登录和确认，可全选现有课程、排除指定课程或只包含勾选项。默认只读，提案、审核和合并权限均需单独授予，可批量设置并逐门调整。审核与合并仅限本人拥有的课程。未来新增的课需要重新授权。",
         "category": "Education & Research",
         "developerName": "Qianhao-Li",
         "websiteURL": "https://open-classes.com/",
