@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openclass-connect",
-  "version": "1.1.0",
-  "description": "经本人在 OpenClass 官网登录和授权后，查看一套课程、板书、学习历史与讨论，在私有副本修订板书并提交课程 PR。",
+  "version": "1.2.0",
+  "description": "本人登录 OpenClass 并逐门授权后，检查板书与问答，在私有副本添加交互组件，按课程提交单节或多节 PR。",
   "homepage": "https://open-classes.com/",
   "author": {
     "name": "Qianhao-Li"
@@ -19,8 +19,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Agent的自动管理",
-        "shortDescription": "检查 OpenClass 课程、修改副本并提交 PR",
-        "longDescription": "请本人在 OpenClass 登录并选择一套课程。可阅读目录、板书、问答、Issue 和 PR。默认只读，单独授权后可修改副本中的文本和公式，预览差异并发起 PR。作者决定是否合并。",
+        "shortDescription": "为 OpenClass 课程添加交互组件并提交 PR",
+        "longDescription": "请本人在 OpenClass 登录并选择课程。每门可单独设为只读或允许提案。Agent 可检查文字、公式和讨论，在私有副本加入动点、函数图、参数滑块、曲线和测验，再将同一课程的多个课节一起提交。作者在网页预览并决定合并哪些课节。",
         "category": "Education & Research",
         "developerName": "Qianhao-Li",
         "websiteURL": "https://open-classes.com/",

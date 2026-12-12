@@ -1,6 +1,6 @@
 # Agent的自动管理
 
-让 Codex 检查一套 OpenClass 课程、修正板书，向作者发起课程 PR。你在 OpenClass 官网登录，选择一套课程，决定只读或允许在私有副本上修改。原作者在 OpenClass 审阅并决定是否合并。
+本人登录 OpenClass 后，可以让 Codex 检查课程，在私有副本中修订文字和公式、加入交互板书。每门课可以把多个课节放进一份 PR，原作者在网页上体验效果、逐节决定。
 
 ## 安装与授权
 
@@ -15,8 +15,8 @@ codex plugin add openclass-connect@openclass-plugins
 
 1. 在 Codex 的插件或 MCP 设置里连接 `openclass-courses`。如果没有自动出现连接提示，本人可在终端运行 `codex mcp login openclass-courses`。
 2. 核对浏览器地址为 `https://open-classes.com`，本人完成登录。仅确认自己刚发起的连接。不要在对话、Issue 或 PR 里发送密码、验证码、回调链接或凭据。
-3. 选择自己的课程仓库，或者粘贴其他人公开且允许 Fork 的课程项目地址，点击「核对课程」。
-4. 确认作者与课名。默认只读。要修订板书和发起 PR 时，勾选「允许修改私有副本和提交 PR」。完成人机验证并亲自确认。
+3. 选择自己的课程仓库，或者粘贴其他人公开且允许 Fork 的课程项目地址，依次添加并核对每一门，最多 20 门。
+4. 逐门确认作者和课名。每门默认只读，需要修改的课程单独勾选允许修改私有副本和提交 PR。完成人机验证并亲自确认。
 5. 返回 Codex，开始新对话，选择「Agent的自动管理」。先试用第一条只读指令。
 
 ## 试用
@@ -31,6 +31,18 @@ codex plugin add openclass-connect@openclass-plugins
 
 > 只把我确认的两处错误修到私有副本，给我看修改前后对照。
 
+**试做交互效果**
+
+> 先在数学、物理、化学、生物各选一节适合交互演示的课，给出现在的内容、准备改变的变量和预期结果。只预览，暂不保存。
+
+> 确认这四处修改。在对应私有副本中加入动点、位移滑块、滴定曲线和种群变化图。使用课内给出的条件，标明模拟数据，核对读数后按课程分别发 PR，给我链接。
+
+> 把同一门课的第 3 节和第 5 节放进同一个 PR。核对全部差异，遇到预期外的改动先停下。
+
+**作者审核**
+
+在 OpenClass 打开 PR。多课节 PR 可以逐节比较原课和提案，拖动控件或尝试答题。选择接受或拒绝每节改动，核对清单后亲自确认。接受的课节会合成一个课程版本。全部拒绝只关闭 PR。单节 PR 仍在 Studio 里审核合并。作者给自己投稿时也要亲自操作。
+
 **提交与跟进**
 
 > 复查这一节的完整差异。如果没有其他改动或冲突，向原作者提交 PR，给我链接。
@@ -41,22 +53,26 @@ codex plugin add openclass-connect@openclass-plugins
 
 | 工具 | 用途 |
 | --- | --- |
+| `list_courses` | 列出本人选定的课程和各自权限 |
 | `get_course` | 查看授权范围、目录、版本和修改权限，按标题查课 |
-| `read_lesson` | 分页查看板书、历史问答、可替换的文字与公式位置 |
+| `read_lesson` | 分页查看板书、历史问答、文字与公式位置、交互组件和插入位置 |
 | `list_discussions` | 读取该项目的 Issue、PR 和讨论 |
 | `preview_correction` | 按原文、位置和修订号核对修改，不保存 |
 | `save_correction` | 在私有 Fork 中保存，首次使用时创建副本 |
-| `compare_pr` | 检查整节课的变更、依赖和冲突 |
+| `preview_component` | 校验动点、函数图、滑块、曲线或测验并返回预览检查结果 |
+| `save_component` | 在副本中添加组件或替换未绑定表格的组件 |
+| `compare_pr` | 按所选课节检查所有改动、依赖和冲突 |
 | `submit_pr` | 发起一份待审 PR，返回 OpenClass 链接 |
+| `revise_pr` | 更新同一副本、同一组课节的现有 PR，保留讨论 |
 
-每次授权仅覆盖一套课，最长一小时，不自动续期。可在[授权管理](https://open-classes.com/auth/agent-access)撤销，也可退出对应的 OpenClass 网页会话。重新授权时请重新选课，已有私有副本仍可在网站查看。建议在同一次授权里完成预览、保存、核对和提交。
+每次授权最长一小时，不自动续期。可在[授权管理](https://open-classes.com/auth/agent-access)撤销，也可退出对应的 OpenClass 网页会话。重新授权时请重新选课，已有私有副本仍可在网站查看。建议在同一次授权里完成预览、保存、核对和提交。
 
-一次可替换同一课节最多 20 处文字或公式。每个 PR 提交该课节在来源分支的全部差异，跨课节请分别提交。当前不改写已有问答、不代发评论、不合并或公开课程。发现版本冲突时，重新读取并让用户核对。提案可能对公众可见。
+一次可替换同一课节最多 20 处文字或公式。每份 PR 包含所选课节在来源分支的全部差异。批量 PR 支持同一门课、原语言、直接 Fork、main 分支下 2 至 50 节有修改的课。不同课程分开发送。原有问答保持不变。插件没有发评论、合并或发布权限。发现版本冲突时，重新读取并让用户核对。提案可能对公众可见。
 
 本仓库提供 Codex 客户端。OpenClass 账号、课程服务与存储由网站运营。参阅[数据与权限说明](PRIVACY.md)、[网站条款](https://open-classes.com/terms)和[许可](LICENSE)。自助排查时可运行 `codex plugin list --marketplace openclass-plugins` 检查安装状态。反馈请使用 [GitHub Issues](https://github.com/Qianhao-Li/openclass-course-plugin/issues)，只提供脱敏的错误信息。
 
 ## English
 
-Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin using the commands above. Connect `openclass-courses` from Codex, or run `codex mcp login openclass-courses` yourself. Sign in at OpenClass, choose one of your repositories or a public course that permits forks, review the permissions and approve the connection in your browser. Start a new chat and ask for the authorized course outline.
+Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in at OpenClass, select up to 20 eligible courses and set permissions for each. The default is read-only. Permission expires within one hour.
 
-Read-only access is the default. If you opt in, Codex can preview precise text or math edits, save them to a private fork, compare one lesson at a time and send an OpenClass PR to the author. Only the author can merge. Grants expire after one hour or earlier if you revoke access or sign out of that session.
+Preview corrections, sliders, moving points, graphs, zoomable curves or quizzes. Save requested edits to a private fork. Compare all changes before sending one proposal per course. A batch covers 2 to 50 changed lessons in the main branch of a direct original-language fork. Reviewers can interact with the proposal. Only the target author can decide and merge. [Data and access](PRIVACY.md)

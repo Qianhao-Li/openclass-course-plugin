@@ -2,14 +2,14 @@
 
 ## 连接和撤销
 
-只有本人可以在 [OpenClass](https://open-classes.com/) 完成登录、人机验证、选课和授权。请确认你确实从所用客户端发起了这次连接。插件不提供自动注册、自动登录或验证工具。授权返回客户端后，课程访问依赖一份绑定到当前网页登录会话、客户端和指定课程的短期授权。
+只有本人可以在 [OpenClass](https://open-classes.com/) 完成登录、人机验证、选课和授权。请确认你确实从所用客户端发起了这次连接。插件不提供自动注册、自动登录或验证工具。授权返回客户端后，课程访问依赖一份绑定到当前网页登录会话、客户端和本人勾选课程的短期授权，每份连接最多 20 门，逐门设置权限。
 
 用户可以随时在[官网管理授权](https://open-classes.com/auth/agent-access)。授权最长一小时，不自动刷新。退出对应会话或撤销授权后，后续访问会被拒绝。已传输的内容和已保存的副本、PR 不会因撤销而自动删除。
 
 ## 课程数据
 
-- 只读授权允许查看所选课程的目录、板书文字、数学公式、学习历史、Issue 和 PR 讨论。你请求的内容会由 OpenClass 返回给使用中的 AI 客户端。课程可能包含作者或学习者之前的问答，请先确认有权分享。
-- 额外授权后，插件可以在用户账号的私有副本中提交新的板书变更，并向原项目提交 PR。原项目作者可以审阅。公开课程的 PR 可能公开显示，请避免把私人资料写进提案或变更内容。
+- 只读授权允许查看所选课程的目录、板书文字、数学公式、组件位置和验证读数、学习历史、Issue 和 PR 讨论。你请求的内容会由 OpenClass 返回给使用中的 AI 客户端。课程可能包含作者或学习者之前的问答，请先确认有权分享。
+- 额外授权后，插件可以在用户账号的私有副本中提交新的板书变更，包括文字、公式和交互组件，并向原项目提交或更新 PR。原项目作者可以审阅。公开课程的 PR 可能公开显示，请避免把私人资料写进提案或变更内容。
 - OpenClass 服务端为授权管理和限制滥用记录账号、课程、授权状态、操作类型、时间和结果。操作记录按 30 天窗口清理，执行清理的时机为签发新授权。课程副本、历史和 PR 按网站规则保存。
 - 这个客户端包不含用户课程、平台密钥或个人凭据。请勿在提示词、GitHub 反馈、截图或日志中提供账户密码、登录验证码、凭据或完整授权回调链接。
 
@@ -17,6 +17,6 @@
 
 ## Data and access
 
-Sign in and approve access in your own OpenClass browser session. One grant covers one course, lasts at most one hour and cannot renew itself. The AI client can receive requested course text, math, learning history and discussions. Optional write permission allows edits on a private fork and an OpenClass pull request. Public proposals may be visible to others. Review changes before sending.
+Sign in and approve access in your own OpenClass browser session. One grant covers up to 20 individually selected courses, lasts at most one hour and cannot renew itself. The AI client can receive requested course text, math, interactive component metadata and validation results, learning history and discussions. Per-course proposal permission allows edits on a private fork and an OpenClass pull request. Public proposals may be visible to others. Review changes before sending.
 
 Revoke access on the [OpenClass authorization page](https://open-classes.com/auth/agent-access) or sign out of the corresponding session. Revocation stops further access. It does not erase prior deliveries, saved forks or submissions. OpenClass keeps authorization and operation records for access management and abuse prevention. Operations older than 30 days are purged when a new grant is issued. See the [platform privacy policy](https://open-classes.com/privacy).
