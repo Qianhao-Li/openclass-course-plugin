@@ -1,6 +1,6 @@
 # Agent的自动管理
 
-本人登录 OpenClass 后，可以让 Codex 检查课程，在私有副本中修订文字和公式、加入交互板书。每门课可以把多个课节放进一份 PR，原作者在网页上体验效果、逐节决定。
+本人登录 OpenClass 后，可以让 Codex 检查课程，在私有副本中修订文字和公式、加入交互板书。每门课可以把多个课节放进一份 PR，原作者既能在网页体验效果、逐节决定，也能按课程委托 Agent 处理审核与合并。
 
 ## 安装与授权
 
@@ -16,7 +16,7 @@ codex plugin add openclass-connect@openclass-plugins
 1. 在 Codex 的插件或 MCP 设置里连接 `openclass-courses`。如果没有自动出现连接提示，本人可在终端运行 `codex mcp login openclass-courses`。
 2. 核对浏览器地址为 `https://open-classes.com`，本人完成登录。仅确认自己刚发起的连接。不要在对话、Issue 或 PR 里发送密码、验证码、回调链接或凭据。
 3. 选择自己的课程仓库，或者粘贴其他人公开且允许 Fork 的课程项目地址，依次添加并核对每一门，最多 20 门。
-4. 逐门确认作者和课名。每门默认只读，需要修改的课程单独勾选允许修改私有副本和提交 PR。完成人机验证并亲自确认。
+4. 逐门确认作者和课名。每门默认只读，需要修改的课程单独勾选允许修改私有副本和提交 PR。本人拥有的课程还可勾选审核和合并。完成人机验证并亲自确认。
 5. 返回 Codex，开始新对话，选择「Agent的自动管理」。先试用第一条只读指令。
 
 ## 试用
@@ -41,7 +41,19 @@ codex plugin add openclass-connect@openclass-plugins
 
 **作者审核**
 
-在 OpenClass 打开 PR。多课节 PR 可以逐节比较原课和提案，拖动控件或尝试答题。选择接受或拒绝每节改动，核对清单后亲自确认。接受的课节会合成一个课程版本。全部拒绝只关闭 PR。单节 PR 仍在 Studio 里审核合并。作者给自己投稿时也要亲自操作。
+在 OpenClass 打开 PR。多课节 PR 可以逐节比较原课和提案，拖动控件或尝试答题。选择接受或拒绝每节改动，核对清单后亲自确认。接受的课节会合成一个课程版本。全部拒绝只关闭 PR。单节 PR 仍在 Studio 里审核合并。未委托时仍由作者本人操作。
+
+**委托 Agent 审核和合并**
+
+1. 从旧版升级后，请本人重新连接并勾选需要的新权限。原有的只读和提案授权不会自动扩大。
+2. 每门课分别选择权限。审核允许读取私有对比、批准或拒绝。批准保留 PR 和指定课节，拒绝关闭整份 PR。合并权限允许将有效批准的课节写回原课，单独授予时不能作出批准。
+3. 两项一起勾选时，Agent 可按你的指令审核并合并同一 PR，无需再点网页确认，包括你本人提交的 PR。合并会更新原课，对公开课程可能立即可见。只有你拥有的课才能这样授权。
+
+> 审核我的数学课里待处理的 PR，检查每节的推导、单位、答案和交互参数。符合要求的批准并合并，整份都错误的拒绝，证据不足的保留待审。列出每份的理由和结果。
+
+> 仅审核物理课。批准符合条件的课节，保留待合并状态，不合并。
+
+每次合并仅应用批准时的课节和版本。投稿更新、原课变更、关闭重开或出现冲突时，旧批准不能直接使用。正在 Studio 审核的稿件由作者继续处理。
 
 **提交与跟进**
 
@@ -64,10 +76,14 @@ codex plugin add openclass-connect@openclass-plugins
 | `compare_pr` | 按所选课节检查所有改动、依赖和冲突 |
 | `submit_pr` | 发起一份待审 PR，返回 OpenClass 链接 |
 | `revise_pr` | 更新同一副本、同一组课节的现有 PR，保留讨论 |
+| `review_pr` | 分页检查提交内容、课节、组件参数和合并冲突 |
+| `approve_pr` | 批准指定课节，其余排除，原课保持不变 |
+| `reject_pr` | 拒绝并关闭整份 PR，原课保持不变 |
+| `merge_pr` | 仅合并已批准的版本和课节，返回新版本标识 |
 
 每次授权最长一小时，不自动续期。可在[授权管理](https://open-classes.com/auth/agent-access)撤销，也可退出对应的 OpenClass 网页会话。重新授权时请重新选课，已有私有副本仍可在网站查看。建议在同一次授权里完成预览、保存、核对和提交。
 
-一次可替换同一课节最多 20 处文字或公式。每份 PR 包含所选课节在来源分支的全部差异。批量 PR 支持同一门课、原语言、直接 Fork、main 分支下 2 至 50 节有修改的课。不同课程分开发送。原有问答保持不变。插件没有发评论、合并或发布权限。发现版本冲突时，重新读取并让用户核对。提案可能对公众可见。
+一次可替换同一课节最多 20 处文字或公式。每份 PR 包含所选课节在来源分支的全部差异。批量 PR 支持同一门课、原语言、直接 Fork、main 分支下 2 至 50 节有修改的课。不同课程分开发送。原有问答保持不变。插件没有代发评论或独立发布课程的权限。发现版本冲突时，重新读取并让用户核对。提案可能对公众可见。
 
 本仓库提供 Codex 客户端。OpenClass 账号、课程服务与存储由网站运营。参阅[数据与权限说明](PRIVACY.md)、[网站条款](https://open-classes.com/terms)和[许可](LICENSE)。自助排查时可运行 `codex plugin list --marketplace openclass-plugins` 检查安装状态。反馈请使用 [GitHub Issues](https://github.com/Qianhao-Li/openclass-course-plugin/issues)，只提供脱敏的错误信息。
 
@@ -75,4 +91,4 @@ codex plugin add openclass-connect@openclass-plugins
 
 Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in at OpenClass, select up to 20 eligible courses and set permissions for each. The default is read-only. Permission expires within one hour.
 
-Preview corrections, sliders, moving points, graphs, zoomable curves or quizzes. Save requested edits to a private fork. Compare all changes before sending one proposal per course. A batch covers 2 to 50 changed lessons in the main branch of a direct original-language fork. Reviewers can interact with the proposal. Only the target author can decide and merge. [Data and access](PRIVACY.md)
+Preview corrections, sliders, moving points, graphs, zoomable curves or quizzes. Save requested edits to a private fork. Compare all changes before sending one proposal per course. A batch covers 2 to 50 changed lessons in the main branch of a direct original-language fork. Reviewers can interact with the proposal. Owners can delegate review and merge separately. Review allows approving selected lessons or rejecting and closing the entire PR. Merge applies only an exact approval. With both permissions the agent can handle the full workflow, including the owner’s submissions. Reconnect personally to select new permissions. [Data and access](PRIVACY.md)

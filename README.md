@@ -2,7 +2,7 @@
 
 | 插件 | 用途 | 客户端 |
 | --- | --- | --- |
-| [Agent的自动管理](plugins/openclass-connect/README.md) | 本人登录后逐门授权，让 Agent 添加交互板书、向作者提交多课节 PR | Codex |
+| [Agent的自动管理](plugins/openclass-connect/README.md) | 本人登录后逐门授权，让 Agent 添加交互板书、提交多课节 PR、按本人委托审核与合并 | Codex |
 | [OpenClass Course](#openclass-course) | 从教材制作本地课程文件和教学问答 | Codex、Claude Code |
 
 ## Agent的自动管理 · Remote course collaboration
@@ -12,13 +12,13 @@ codex plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plug
 codex plugin add openclass-connect@openclass-plugins
 ```
 
-已有这个 Git 插件源时，先运行 `codex plugin marketplace upgrade openclass-plugins`，再执行上面第二行。安装后在 Codex 连接 `openclass-courses`，或由本人运行 `codex mcp login openclass-courses`。在 OpenClass 官网亲自登录、选课并确认权限。默认只读，允许修订后才能保存到私有副本并向作者发起课程 PR。
+已有这个 Git 插件源时，先运行 `codex plugin marketplace upgrade openclass-plugins`，再执行上面第二行。安装后在 Codex 连接 `openclass-courses`，或由本人运行 `codex mcp login openclass-courses`。在 OpenClass 官网亲自登录、选课并确认权限。默认只读，允许修订后才能保存到私有副本并向作者发起课程 PR。作者还可以逐门选择允许 Agent 审核、批准、拒绝或合并。
 
 > 在已授权的四门课中各找一处适合交互演示的内容，说明学生该操作什么、能学到什么。先给方案，暂不保存。
 
 [协作插件安装与使用 / Setup and examples](plugins/openclass-connect/README.md) · [权限说明 / Privacy](plugins/openclass-connect/PRIVACY.md) · [管理授权 / Manage access](https://open-classes.com/auth/agent-access)
 
-In Codex, connect the server and personally sign in to OpenClass. Select courses and approve access separately for each. You can review text and math, add interactive exercises in private forks and propose multiple lessons in one PR per course. The course author decides whether to merge.
+In Codex, connect the server and personally sign in to OpenClass. Select courses and approve access separately for each. You can review text and math, add interactive exercises in private forks and propose multiple lessons in one PR per course. The owner can also delegate PR review and merging separately for each course.
 
 ## OpenClass Course
 
