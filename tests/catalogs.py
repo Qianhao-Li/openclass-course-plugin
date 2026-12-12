@@ -60,3 +60,11 @@ for path in agent.rglob("*"):
         assert path.name != ".env"
 assert (agent / "README.md").is_file() and (agent / "PRIVACY.md").is_file()
 print("Codex connector manifests and permissions verified.")
+
+# Keep the course workflow discoverable without giving an agent sign-in or merge actions.
+instructions = (agent / "skills/openclass-connect/SKILL.md").read_text(encoding="utf-8")
+for name in ("list_courses", "get_course", "read_lesson", "list_discussions", "preview_correction",
+             "save_correction", "preview_component", "save_component", "compare_pr", "submit_pr", "revise_pr"):
+    assert f"`{name}`" in instructions, name
+assert "repository_id" in instructions and "expected_pr_revision" in instructions
+assert "禁止替作者合并" in instructions and "禁止替用户运行登录命令" in instructions
