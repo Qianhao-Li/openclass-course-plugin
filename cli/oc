@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""OpenClass CLI. Use the course plugin already authorized in the local Codex client."""
+
+import argparse
+import json
+import os
+import queue
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+SERVER = "openclass-courses"
+COMMANDS = {
+    "course list": "list_courses",
+    "course inspect": "get_course",
+    "lesson": "read_lesson",
+    "fork": "open_lesson_draft",
+    "branch": "open_lesson_draft",
+    "preview": "preview_correction",
+    "preview-component": "preview_component",
+    "commit": "save_correction",
+    "commit-component": "save_component",
+    "diff": "compare_pr",
+    "pr list": "list_discussions",
+    "pr create": "submit_pr",
+    "pr revise": "revise_pr",
+    "pr review": "review_pr",
+    "pr approve": "approve_pr",
+    "pr reject": "reject_pr",
+    "pr merge": "merge_pr",
+    "task list": "list_course_tasks",
+    "task status": "get_course_task",
+    "task wait": "get_course_task",
+    **{"task " + name: "control_course_task" for name in ("pause", "cancel", "resume", "retry")},
+    "revert": "preview_correction",
+}
+SLOW = {
+    "open_lesson_draft",
+    "preview_component",
+    "preview_correction",
+    "save_component",
+    "save_correction",
+    "compare_pr",
+    "submit_pr",
+    "revise_pr",
+    "review_pr",
+    "approve_pr",
+    "reject_pr",
+    "merge_pr",
+}
+ALLOWED_BATCH = {
+    "open_lesson_draft",
+    "preview_correction",
+    "preview_component",
+    "compare_pr",
+    "review_pr",
+    "save_correction",
+    "save_component",
+    "submit_pr",
+    "revise_pr",
+}
+
+
+class Client:
+    def __enter__(self):
+        self.process = subprocess.Popen(
+            ["codex", "app-server", "--stdio"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            bufsize=1,
+        )
+        self.messages = queue.Queue()
+        self.serial = 0
+
+        def read():
+            for line in self.process.stdout:
+                try:
+                    self.messages.put(json.loads(line))
+                except ValueError:
+                    continue
+            self.messages.put(None)
+
+        threading.Thread(target=read, daemon=True).start()
+        try:
+            self.rpc(
+                "initialize",
+                dict(
+                    clientInfo=dict(name="openclass_cli", version="1.7.0"),
+                    capabilities=dict(experimentalApi=True),
+                ),
+            )
+            self.rpc("initialized", {}, notify=True)
+            thread = self.rpc("thread/start", dict(ephemeral=True, cwd=os.getcwd(), sandbox="read-only"))
+            self.thread = thread["thread"]["id"]
+            data = self.rpc(
+                "mcpServerStatus/list",
+                dict(threadId=self.thread, serverName=SERVER, detail="toolsAndAuthOnly"),
+            )
+            server = next((s for s in data["data"] if s.get("name") == SERVER), None)
+            if not server or server.get("authStatus") != "oAuth":
+                raise RuntimeError("请先在 Codex 插件设置中亲自连接并授权 OpenClass。")
+            self.tools = server["tools"]
+            return self
+        except BaseException:
+            self.__exit__()
+            raise
+
+    def __exit__(self, *_):
+        self.process.stdin.close()
+        try:
+            self.process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            self.process.terminate()
+            self.process.wait(timeout=5)
+
+    def rpc(self, method, params, notify=False):
+        self.serial += 1
+        request = dict(jsonrpc="2.0", method=method, params=params)
+        if not notify:
+            request["id"] = self.serial
+        print(json.dumps(request), file=self.process.stdin, flush=True)
+        if notify:
+            return
+        end = time.monotonic() + float(os.getenv("OC_RPC_SECONDS", "45"))
+        while True:
+            try:
+                m = self.messages.get(timeout=max(0, end - time.monotonic()))
+            except queue.Empty:
+                raise RuntimeError("连接等待超时。请先按原批次查询任务，保留原操作编号。") from None
+            if m is None:
+                raise RuntimeError("Codex 连接已关闭。请查询已有任务。")
+            if m.get("id") != self.serial or "method" in m:
+                continue
+            if m.get("error"):
+                raise RuntimeError("Codex 请求未完成。请核对连接和任务状态。")
+            return m["result"]
+
+    def call(self, name, args):
+        if name not in self.tools:
+            raise RuntimeError("插件未提供 " + name)
+        result = self.rpc(
+            "mcpServer/tool/call", dict(server=SERVER, threadId=self.thread, tool=name, arguments=args)
+        )
+        if result.get("isError"):
+            raise RuntimeError(str(result.get("content", [{}])[0].get("text", "调用失败"))[:240])
+        return result.get("structuredContent") or json.loads(result["content"][0]["text"])
+
+
+def wait_for(client, item, seconds):
+    until = time.monotonic() + seconds
+    while item.get("state") in {"queued", "running", "committing"}:
+        left = until - time.monotonic()
+        if left <= 0:
+            break
+        time.sleep(min(left, item["poll_after_ms"] / 1000))
+        item = client.call("get_course_task", dict(task_id=item["task_id"]))
+    return item
+
+
+def execute(client, command, data, options):
+    if command == "push":
+        if not isinstance(data, list) or not data or not options.batch:
+            raise ValueError("push 需要 --batch 和任务数组。")
+        seen = set()
+        for step in data:
+            if (
+                not isinstance(step, dict)
+                or set(step) != {"tool", "arguments", "operation_id"}
+                or step["tool"] not in ALLOWED_BATCH
+            ):
+                raise ValueError("批次仅接受已核对的课节副本、预览、保存、比较、投稿、修订或只读审核任务。")
+            args = step["arguments"]
+            if (
+                not isinstance(args, dict)
+                or not args.get("repository_id")
+                or {"batch_id", "operation_id"} & args.keys()
+            ):
+                raise ValueError("每个任务都需要明确的 repository_id。")
+            k = (args["repository_id"], step["operation_id"])
+            if not step["operation_id"] or k in seen:
+                raise ValueError("请为每项操作分配唯一的编号。")
+            seen.add(k)
+        for step in data:
+            yield client.call(
+                step["tool"],
+                dict(step["arguments"], operation_id=step["operation_id"], batch_id=options.batch),
+            )
+        return
+    tool = COMMANDS[command]
+    if not isinstance(data, dict):
+        raise ValueError("需要 JSON 对象。")
+    args = dict(data)
+    if command == "pr list":
+        args["kind"] = "pull_requests"
+    if command == "revert":
+        args["edits"] = [dict(path=e["path"], before=e["after"], after=e["before"]) for e in args["edits"]]
+    if tool == "control_course_task":
+        args["action"] = command.split()[1]
+    if options.repository:
+        args["repository_id"] = options.repository
+    if options.lesson:
+        args["lesson_id"] = options.lesson
+    if options.draft:
+        args["draft_id"] = options.draft
+    if options.batch:
+        args["batch_id"] = options.batch
+    if tool in SLOW:
+        if options.operation:
+            args["operation_id"] = options.operation
+        if not args.get("operation_id") or not args.get("repository_id"):
+            raise ValueError("请提供固定的 --operation 和明确的 --repository。")
+    result = client.call(tool, args)
+    if command == "task wait":
+        result = wait_for(client, result, options.timeout)
+    yield result
+    while (
+        options.all_pages
+        and tool in {"list_courses", "get_course", "list_course_tasks", "list_discussions", "read_lesson"}
+        and result.get("next_offset") is not None
+    ):
+        args["offset"] = result["next_offset"]
+        result = client.call(tool, args)
+        yield result
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="OpenClass 课程协作。通过已授权的 Codex 插件使用。",
+        epilog="  |  ".join([*COMMANDS, "push"]),
+    )
+    parser.add_argument("command", nargs="+")
+    parser.add_argument("--input", "-i", help="JSON 文件，- 表示从标准输入读取")
+    parser.add_argument("--operation")
+    parser.add_argument("--batch")
+    parser.add_argument("--repository")
+    parser.add_argument("--lesson")
+    parser.add_argument("--draft")
+    parser.add_argument("--all-pages", action="store_true")
+    parser.add_argument("--timeout", type=float, default=os.getenv("OC_WAIT_SECONDS", "300"))
+    opts = parser.parse_args()
+    parts = opts.command
+    data = {}
+    if opts.input:
+        data = (
+            json.load(sys.stdin)
+            if opts.input == "-"
+            else json.loads(Path(opts.input).read_text(encoding="utf-8"))
+        )
+    if parts[0] == "task" and len(parts) == 3:
+        data["task_id"] = parts.pop()
+    cmd = " ".join(parts)
+    if cmd not in COMMANDS and cmd != "push":
+        parser.error("使用 oc --help 查看命令")
+    with Client() as client:
+        for page in execute(client, cmd, data, opts):
+            print(json.dumps(page, ensure_ascii=False), flush=True)
+            if cmd == "task wait" and page.get("state") != "completed":
+                return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
+        print(str(exc)[:280], file=sys.stderr)
+        sys.exit(1)

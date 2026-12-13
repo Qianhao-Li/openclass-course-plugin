@@ -76,3 +76,5 @@ assert "长期全权" in (agent / "PRIVACY.md").read_text(encoding="utf-8")
 
 assert all(term in instructions for term in ("can_edit", "can_propose", "include_future", "7 天", "30 天"))
 assert "一键开启全部权限" in (agent / "README.md").read_text(encoding="utf-8")
+
+assert all(x in instructions for x in ('open_lesson_draft','get_course_task','list_course_tasks','control_course_task','companions','operation_id','needs_check'))
