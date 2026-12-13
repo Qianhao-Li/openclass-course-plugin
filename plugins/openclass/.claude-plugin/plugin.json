@@ -1,7 +1,7 @@
 {
   "name": "openclass",
-  "description": "Create interactive OpenClass lessons from selected materials, inspect RIDOC teaching sequences and export Agent Packages on your desktop.",
-  "version": "1.0.0",
+  "description": "Plan interactive courses from books, notes or GitHub projects, build one lesson per learning objective and inspect RIDOC teaching sequences.",
+  "version": "1.1.0",
   "author": {
     "name": "Qianhao-Li"
   },
