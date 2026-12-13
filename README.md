@@ -22,13 +22,13 @@ In Codex, connect the server and personally sign in to OpenClass. Choose individ
 
 ## OpenClass Course
 
-[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/latest/download/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
+[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/download/v1.1.0/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
 
 用 Codex 或 Claude Code 把你有权使用的教材、讲义和练习做成可编辑的 OpenClass 课程。每课有完整板书、逐段讲解、难点追问和总结。已有课程可查看分支上的教学顺序，也能导出跨 Agent 使用的交换包。
 
 Build editable OpenClass courses from your own teaching materials. The plugin includes a skill for authoring interactive boards, inspecting RIDOC teaching sequences and exporting Agent Packages. Install it from this GitHub repository using your client's plugin commands.
 
-## 1 · 安装制课插件 / Install OpenClass Course
+## 1 · 安装制课插件 / Install OpenClass Course 1.1.0
 
 先装好 Git 和你要用的客户端，打开终端，只运行对应的一行。支持 macOS、Linux 和 Windows 的 WSL2 环境。插件使用本地命令，需要带有 `plugin` 子命令的客户端。可先用 `codex plugin --help` 或 `claude plugin --help` 检查。
 
@@ -46,6 +46,16 @@ codex plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plug
 claude plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plugin.git && claude plugin install openclass@openclass-plugins
 ```
 
+已从完整 GitHub 仓库安装过插件源时，可以运行下面的更新命令。仅有管理插件的本地源需要使用包含制课插件的完整插件源。
+
+~~~sh
+codex plugin marketplace upgrade openclass-plugins && codex plugin add openclass@openclass-plugins
+~~~
+
+~~~sh
+claude plugin marketplace update openclass-plugins && claude plugin update openclass@openclass-plugins
+~~~
+
 安装后重开客户端或新建会话。Codex 里输入 `$` 搜索 OpenClass，Claude Code 中输入 `/` 搜索 openclass-course。客户端选择器还可能显示插件前缀。可以运行 `codex plugin list` 或 `claude plugin list`，确认能看到 `openclass@openclass-plugins`。已安装同名单独 Skill 的用户可在选择器中选插件提供的版本。
 
 Start a new session, look for OpenClass in the skill picker and attach your files. Check `codex plugin list` or `claude plugin list` for `openclass@openclass-plugins`.
@@ -57,12 +67,33 @@ Start a new session, look for OpenClass in the skill picker and attach your file
 Extract the release ZIP to a permanent location. In the extracted directory containing `.agents`, `.claude-plugin` and `plugins`, run one command. Leave that directory in place as your local marketplace.
 
 ```sh
-codex plugin marketplace add "$PWD" && codex plugin add openclass@openclass-plugins
+codex plugin marketplace add "$PWD" && codex plugin add openclass@openclass-course-local
 ```
 
 ```sh
-claude plugin marketplace add "$PWD" && claude plugin install openclass@openclass-plugins
+claude plugin marketplace add "$PWD" && claude plugin install openclass@openclass-course-local
 ```
+
+ZIP 仅包含制课插件，插件源名为 `openclass-course-local`。若已有仅含课程管理插件的本地源，可用此 ZIP 并存。选择一种方式安装制课插件即可。升级本地 ZIP 时在原目录更新解压内容，再从该本地源更新插件。
+
+The ZIP contains only the course authoring plugin. Its separate local catalog can coexist with a connector-only installation. Choose one installation method for course authoring. For ZIP updates, replace the extracted course files in the original location and update the plugin from that catalog.
+
+## 从零开始制作课程 / Start with your materials
+
+提供资料和一句需求即可，无需 OpenClass 账号或预制目录。Agent 先看教材目录和正文、项目 README 与教学文件，再按实际教学小节列出课表。没有教学目录时，Agent 会根据内容和学习目标组织课程。原件目录和课程计划分开保存，每课可追溯至原页或项目文件。
+
+- **整本制作**　“为初学者讲完这本书，每个最小教学小节一课，附上逐步讲解和难点追问。”
+- **分别制作**　“两本书分别做成两套课，保留各自顺序。”
+- **合并或主辅**　“融合两本书，重复概念只讲一次，保留不同解法。”也可以说“以第二本为主，第一本只补例题。”
+- **讲练配套**　“每讲完一节就接同节训练。答案册只用于核对。”
+- **项目学习**　“按这个 GitHub 教学仓库的课程顺序制作全套课。”对软件项目可以指定“沿调用链讲清实现，并用测试验证每一步。”
+- **先看规划**　“只给我课表、预计课数和来源位置，先不写课。”
+
+如果只给了两本独立教材并说“帮我制课”，Agent 会先问是分开、融合还是指定主教材。回答后在同一对话继续。明确的要求直接执行。项目地址使用 HTTPS 仓库根链接或本地目录。首次获取链接需要联网，仅读取授权快照中的支持文件，不运行项目代码。扫描件由 Agent 查看原页，受限或缺失的资料会单列说明。
+
+Attach your files or provide a GitHub repository and say what learners should achieve. No prebuilt syllabus or platform upload is required. The agent checks the original hierarchy, asks about consequential ambiguity, then maps the smallest teachable units to lessons. Ask for separate courses, one integrated course, a primary source with supplements or a custom path. For an outline only, say so explicitly.
+
+[资料分析与规划示例 / Planning examples](plugins/openclass/skills/openclass-course/references/planning.md)
 
 ## 2 · 第一次制课 / First lesson
 

@@ -22,3 +22,5 @@ jobs:
         run: python3 plugins/openclass/skills/openclass-course/scripts/course.py setup
       - name: Create, reopen and convert a synthetic course
         run: python3 tests/smoke.py
+      - name: Verify zero-start source planning and ambiguity handling
+        run: python3 tests/planning.py
