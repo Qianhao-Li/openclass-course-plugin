@@ -4,7 +4,7 @@
 
 ## 安装与授权
 
-使用支持插件和浏览器 OAuth 回调的 Codex。已在 Codex CLI 0.177.1 的隔离环境验证插件加载和授权协议。需要已注册的 [OpenClass](https://open-classes.com/) 账号。请在你自己的电脑运行以下命令。
+使用支持插件和浏览器 OAuth 回调的 Codex。已在 Codex CLI 0.177.3 的隔离环境验证插件加载和授权协议。需要已注册的 [OpenClass](https://open-classes.com/) 账号。请在你自己的电脑运行以下命令。
 
 ```sh
 codex plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plugin.git
@@ -15,16 +15,24 @@ codex plugin add openclass-connect@openclass-plugins
 
 1. 在 Codex 的插件或 MCP 设置里连接 `openclass-courses`。如果没有自动出现连接提示，本人可在终端运行 `codex mcp login openclass-courses`。
 2. 核对浏览器地址为 `https://open-classes.com`，本人完成登录。仅确认自己刚发起的连接。不要在对话、Issue 或 PR 里发送密码、验证码、回调链接或凭据。
-3. 选择「仅包含这些课程」或「排除这些课程」。可以全选，课程数量不限。搜索后全选会覆盖所有匹配结果，包括其他页。其他作者允许 Fork 的公开课可以通过链接单独添加。
-4. 检查最终授权清单。全选课程默认只读。勾选提案、审核或合并的表头可以为全部适用课程批量授权，也可逐门调整。只有本人拥有的课程可以委托审核与合并。完成人机验证并亲自确认。
+3. 默认按课程选择一小时的临时权限。如果要长期委托，请打开「全部自有课程 · 长期全权」。无需逐门选择或逐列勾选。
+4. 核对账号、客户端和范围，完成人机验证。长期模式请本人点击「确认长期全权授权」。
 5. 返回 Codex，开始新对话，选择「Agent的自动管理」。先试用第一条只读指令。
 
-## 选择范围
+## 长期授权全部自有课程
+
+打开长期全权时，所有现有和未来新增的可授权自有课程都会自动纳入，包含私有课程。即使现在没有课程，也能提前授权。选课模式下设置的排除项不适用于长期全权。其他作者的公开课程、仅限学习的受保护副本，以及已不归你所有的课程，都不属于长期范围。
+
+全权允许读取、修改副本、提交和更新 PR、审核、批准、拒绝并合并。Agent 可按你的指令处理自己提交的 PR，合并会直接改变原课程。授权本身不启动后台任务。
+
+普通网页退出后长期授权继续有效。在 [设置 → 安全](https://open-classes.com/settings/security) 打开 [管理 Agent 授权](https://open-classes.com/auth/agent-access)，找到对应客户端和授权时间，选择「撤销长期授权」。更改密码或退出全部设备也会终止访问。旧授权不会自动升级，需要本人发起新的连接。客户端丢失凭据或无法自动续期时，请本人重新连接。
+
+## 按课程临时授权
 
 - 只想改四科时，选择「仅包含这些课程」，勾选数学、物理、化学和生物，在授权清单勾选「提案」。
 - 想授权整个仓库中可用的课程时，在搜索框为空时勾选「全选」。以后新增的课程不会自动加入。
 - 想保留少数课程不授权时，选择「排除这些课程」，勾选要保留的课程。切换模式会保留勾选标记并重新计算范围。重新加入的课程恢复只读。
-- 之前授予的权限仍沿用原清单。需要修改时请本人重新连接。每次授权最长一小时，账号的请求频率限制保持不变。
+- 每次临时授权最长一小时，课程数量不限。核对最终清单，默认只读。可按需开启提案、审核和合并，原请求频率限制保持不变。
 
 ## 试用
 
@@ -88,7 +96,7 @@ codex plugin add openclass-connect@openclass-plugins
 | `reject_pr` | 拒绝并关闭整份 PR，原课保持不变 |
 | `merge_pr` | 仅合并已批准的版本和课节，返回新版本标识 |
 
-每次授权最长一小时，不自动续期。可在[授权管理](https://open-classes.com/auth/agent-access)撤销，也可退出对应的 OpenClass 网页会话。重新授权时请重新选课，已有私有副本仍可在网站查看。建议在同一次授权里完成预览、保存、核对和提交。
+两种模式共用上述工具。临时模式绑定本次网页登录。长期模式由客户端自动续期。可以在[授权管理](https://open-classes.com/auth/agent-access)撤销任一连接。撤销停止后续调用，不会删除已保存的副本和 PR，也不会撤回已完成的合并。
 
 一次可替换同一课节最多 20 处文字或公式。每份 PR 包含所选课节在来源分支的全部差异。批量 PR 支持同一门课、原语言、直接 Fork、main 分支下 2 至 50 节有修改的课。不同课程分开发送。原有问答保持不变。插件没有代发评论或独立发布课程的权限。发现版本冲突时，重新读取并让用户核对。提案可能对公众可见。
 
@@ -96,6 +104,6 @@ codex plugin add openclass-connect@openclass-plugins
 
 ## English
 
-Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in at OpenClass, include or exclude individual courses, or select all current eligible courses. There is no course count limit. Only courses in the confirmed selection are included. Additional permissions can be set in bulk or individually. The default is read-only. Permission expires within one hour.
+Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in personally and confirm a one-hour selection or ongoing full access to every eligible course you own, including future courses. Ongoing access includes approving and merging your own submissions. It survives ordinary browser sign-out. Revoke the connection from [Manage access](https://open-classes.com/auth/agent-access). Changing your password or signing out everywhere also ends access.
 
 Preview corrections, sliders, moving points, graphs, zoomable curves or quizzes. Save requested edits to a private fork. Compare all changes before sending one proposal per course. A batch covers 2 to 50 changed lessons in the main branch of a direct original-language fork. Reviewers can interact with the proposal. Owners can delegate review and merge separately. Review allows approving selected lessons or rejecting and closing the entire PR. Merge applies only an exact approval. With both permissions the agent can handle the full workflow, including the owner’s submissions. Reconnect personally to select new permissions. [Data and access](PRIVACY.md)

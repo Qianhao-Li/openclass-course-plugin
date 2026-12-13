@@ -1,7 +1,7 @@
 {
   "name": "openclass-connect",
-  "version": "1.4.0",
-  "description": "登录 OpenClass 后，按课程选择仅包含、排除或全选，课程数量不限。按授权检查、修订、提交、审核和合并课程 PR。",
+  "version": "1.5.0",
+  "description": "本人登录 OpenClass，可临时选课或长期授权当前及未来全部自有课程。按委托修改副本、提交、审核与合并 PR。",
   "homepage": "https://open-classes.com/",
   "author": {
     "name": "Qianhao-Li"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Agent的自动管理",
     "shortDescription": "按授权修订 OpenClass 课程、审核和合并 PR",
-    "longDescription": "本人在 OpenClass 官网登录和确认，可全选现有课程、排除指定课程或只包含勾选项。默认只读，提案、审核和合并权限均需单独授予，可批量设置并逐门调整。审核与合并仅限本人拥有的课程。未来新增的课需要重新授权。",
+    "longDescription": "默认按课程临时授权一小时。本人也可在 OpenClass 官网选择「全部自有课程 · 长期全权」，自动包含今后新增的合资格自有课。允许按指令读取、修改副本、提交、审核、批准、拒绝和合并 PR，包括本人投稿。普通退出网页登录后长期授权仍有效，可随时撤销。",
     "category": "Education & Research",
     "developerName": "Qianhao-Li",
     "websiteURL": "https://open-classes.com/",
