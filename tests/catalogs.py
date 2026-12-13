@@ -61,7 +61,7 @@ for path in agent.rglob("*"):
 assert (agent / "README.md").is_file() and (agent / "PRIVACY.md").is_file()
 print("Codex connector manifests and permissions verified.")
 
-# Keep the course workflow discoverable without giving an agent sign-in or merge actions.
+# Keep the course workflow discoverable without giving an agent a sign-in action.
 instructions = (agent / "skills/openclass-connect/SKILL.md").read_text(encoding="utf-8")
 for name in ("list_courses", "get_course", "read_lesson", "list_discussions", "preview_correction",
              "save_correction", "preview_component", "save_component", "compare_pr", "submit_pr", "revise_pr","review_pr","approve_pr","reject_pr","merge_pr"):
@@ -71,3 +71,5 @@ assert "禁止替用户运行登录命令" in instructions
 assert all(field in instructions for field in ("can_review","can_merge","accepted_lesson_ids","approval_id","expected_target_revision"))
 assert "next_offset" in instructions and "仅包含" in instructions and "排除" in instructions
 assert "课程数量不限" in (agent/"README.md").read_text(encoding="utf-8")
+assert all(key in instructions for key in ("all_owned", "access_expires", "长期全权", "撤销", "以后新增"))
+assert "长期全权" in (agent / "PRIVACY.md").read_text(encoding="utf-8")
