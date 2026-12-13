@@ -73,3 +73,6 @@ assert "next_offset" in instructions and "仅包含" in instructions and "排除
 assert "课程数量不限" in (agent/"README.md").read_text(encoding="utf-8")
 assert all(key in instructions for key in ("all_owned", "access_expires", "长期全权", "撤销", "以后新增"))
 assert "长期全权" in (agent / "PRIVACY.md").read_text(encoding="utf-8")
+
+assert all(term in instructions for term in ("can_edit", "can_propose", "include_future", "7 天", "30 天"))
+assert "一键开启全部权限" in (agent / "README.md").read_text(encoding="utf-8")

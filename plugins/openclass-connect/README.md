@@ -15,24 +15,20 @@ codex plugin add openclass-connect@openclass-plugins
 
 1. 在 Codex 的插件或 MCP 设置里连接 `openclass-courses`。如果没有自动出现连接提示，本人可在终端运行 `codex mcp login openclass-courses`。
 2. 核对浏览器地址为 `https://open-classes.com`，本人完成登录。仅确认自己刚发起的连接。不要在对话、Issue 或 PR 里发送密码、验证码、回调链接或凭据。
-3. 默认按课程选择一小时的临时权限。如果要长期委托，请打开「全部自有课程 · 长期全权」。无需逐门选择或逐列勾选。
-4. 核对账号、客户端和范围，完成人机验证。长期模式请本人点击「确认长期全权授权」。
-5. 返回 Codex，开始新对话，选择「Agent的自动管理」。先试用第一条只读指令。
+3. 在同一个页面选择课程、权限和有效期。初始未选课程，加入后默认只读。课程数量不限。
+4. 查看下方清单和新课规则，完成人机验证后亲自确认。可在 [管理 Agent 授权](https://open-classes.com/auth/agent-access) 查看和撤销。
+5. 返回 Codex 选择「Agent的自动管理」，先让它列出授权课程和权限。若看到灰色选项，请在插件中以默认范围重新连接。只确认自己发起的连接，勿手动修改地址。
 
-## 长期授权全部自有课程
+## 组合权限
 
-打开长期全权时，所有现有和未来新增的可授权自有课程都会自动纳入，包含私有课程。即使现在没有课程，也能提前授权。选课模式下设置的排除项不适用于长期全权。其他作者的公开课程、仅限学习的受保护副本，以及已不归你所有的课程，都不属于长期范围。
+- **课程范围**可选「仅包含这些课程」「排除这些课程」或「全部自有课程」。全选只勾选当前列表，搜索时只处理匹配项。其他作者的公开课需通过链接单独加入，不能委托审核或合并。
+- **以后新增的自有课程**可以单独勾选，新课权限显示在清单首行。排除的旧课不会因勾选这项而恢复授权。即使没有现有课程，也能单独授权新课。
+- **操作权限**分为读取、编辑私有副本、提交或更新 PR、审核与合并。可以逐门调整，或用列标题跨页设置。要从头制作并投稿，勾选编辑和提案。只编辑不投稿时，仅勾选编辑。
+- **有效期**可选 1 小时、7 天、30 天或长期。1 小时授权会随本次网页登录退出而结束。其他期限允许客户端自动续期，普通退出后仍有效。7 天和 30 天从确认时起计算，续期不会推迟截止时间。撤销、密码变更或退出全部设备等安全操作会终止授权。
 
-全权允许读取、修改副本、提交和更新 PR、审核、批准、拒绝并合并。Agent 可按你的指令处理自己提交的 PR，合并会直接改变原课程。授权本身不启动后台任务。
+「全部自有课程 · 长期全权」是快捷预设。点击「一键开启全部权限」选中当前和以后新增的合资格自有课程（含私有课），开启全部操作并设为长期。请重新核对排除项，可继续修改、重置或取消。点击本人确认按钮前不会生效。审核和合并同时开启后可按指令自行处理本人提交的 PR，合并会直接更新原课程。授权本身不会启动后台任务。旧授权保持原范围。
 
-普通网页退出后长期授权继续有效。在 [设置 → 安全](https://open-classes.com/settings/security) 打开 [管理 Agent 授权](https://open-classes.com/auth/agent-access)，找到对应客户端和授权时间，选择「撤销长期授权」。更改密码或退出全部设备也会终止访问。旧授权不会自动升级，需要本人发起新的连接。客户端丢失凭据或无法自动续期时，请本人重新连接。
-
-## 按课程临时授权
-
-- 只想改四科时，选择「仅包含这些课程」，勾选数学、物理、化学和生物，在授权清单勾选「提案」。
-- 想授权整个仓库中可用的课程时，在搜索框为空时勾选「全选」。以后新增的课程不会自动加入。
-- 想保留少数课程不授权时，选择「排除这些课程」，勾选要保留的课程。切换模式会保留勾选标记并重新计算范围。重新加入的课程恢复只读。
-- 每次临时授权最长一小时，课程数量不限。核对最终清单，默认只读。可按需开启提案、审核和合并，原请求频率限制保持不变。
+**四科示例**　选中数学、物理、化学和生物原课，勾选编辑和提案，选择需要的期限。保留人工审核与合并时，这两列留空。
 
 ## 试用
 
@@ -96,7 +92,7 @@ codex plugin add openclass-connect@openclass-plugins
 | `reject_pr` | 拒绝并关闭整份 PR，原课保持不变 |
 | `merge_pr` | 仅合并已批准的版本和课节，返回新版本标识 |
 
-两种模式共用上述工具。临时模式绑定本次网页登录。长期模式由客户端自动续期。可以在[授权管理](https://open-classes.com/auth/agent-access)撤销任一连接。撤销停止后续调用，不会删除已保存的副本和 PR，也不会撤回已完成的合并。
+所有期限共用上述工具。可以在[授权管理](https://open-classes.com/auth/agent-access)撤销任一连接。撤销停止后续调用，不会删除已保存的副本和 PR，也不会撤回已完成的合并。
 
 一次可替换同一课节最多 20 处文字或公式。每份 PR 包含所选课节在来源分支的全部差异。批量 PR 支持同一门课、原语言、直接 Fork、main 分支下 2 至 50 节有修改的课。不同课程分开发送。原有问答保持不变。插件没有代发评论或独立发布课程的权限。发现版本冲突时，重新读取并让用户核对。提案可能对公众可见。
 
@@ -104,6 +100,6 @@ codex plugin add openclass-connect@openclass-plugins
 
 ## English
 
-Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in personally and confirm a one-hour selection or ongoing full access to every eligible course you own, including future courses. Ongoing access includes approving and merging your own submissions. It survives ordinary browser sign-out. Revoke the connection from [Manage access](https://open-classes.com/auth/agent-access). Changing your password or signing out everywhere also ends access.
+Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in personally. Choose courses, separate permissions for edits, proposals, reviews and merges, and a duration of one hour, seven days, thirty days or until revoked. Future courses you own have a separate opt-in row. One-hour access ends on web sign-out. The other options survive ordinary sign-out. The full-access preset still requires confirmation. Revoke the connection from [Manage access](https://open-classes.com/auth/agent-access). Changing your password or signing out everywhere also ends access.
 
 Preview corrections, sliders, moving points, graphs, zoomable curves or quizzes. Save requested edits to a private fork. Compare all changes before sending one proposal per course. A batch covers 2 to 50 changed lessons in the main branch of a direct original-language fork. Reviewers can interact with the proposal. Owners can delegate review and merge separately. Review allows approving selected lessons or rejecting and closing the entire PR. Merge applies only an exact approval. With both permissions the agent can handle the full workflow, including the owner’s submissions. Reconnect personally to select new permissions. [Data and access](PRIVACY.md)

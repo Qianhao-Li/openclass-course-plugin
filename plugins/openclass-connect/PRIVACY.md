@@ -2,9 +2,9 @@
 
 ## 连接和撤销
 
-只有本人可以在 [OpenClass](https://open-classes.com/) 完成登录、人机验证、选课和授权。请确认你确实从所用客户端发起了这次连接。插件不提供自动注册、自动登录或验证工具。默认按课程临时授权，最长一小时，绑定本人选择的清单，之后新增的课程不会自动纳入。退出对应网页登录会终止临时授权。
+只有本人可以在 [OpenClass](https://open-classes.com/) 完成登录、人机验证、选课和授权。请确认你确实从所用客户端发起了这次连接。插件不提供自动注册、自动登录或验证工具。默认只读 1 小时，退出对应网页登录后失效。也可选 7 天、30 天或长期，这三种授权在普通退出后仍有效。访问凭据最长一小时，续期会更换凭据，授权截止时间保持不变。
 
-「全部自有课程 · 长期全权」需本人另行选择并确认。它涵盖所有符合条件的自有课程，包括私有和以后新增的课程，不采用临时清单的排除项。普通退出网页登录后仍有效。访问凭据有效一小时，客户端续期时会更换续期凭据。服务端保存凭据摘要、账号、客户端、授权时间和副本标识，用于校验、撤销和恢复编辑进度。
+本人选择当前课程，可为以后新增的自有课程单独选择权限。「全部自有课程 · 长期全权」会填写当前和未来全部合资格自有课的全部权限，可在本人确认前调整。服务端保存经确认的清单、期限、权限、凭据摘要、账号、客户端、授权时间和副本标识，用于校验、撤销和恢复编辑进度。
 
 随时可在[官网管理授权](https://open-classes.com/auth/agent-access)撤销。撤销同时终止访问和续期，更改密码、退出所有设备等账号安全操作也会终止长期授权。已传输内容、保存的副本、投稿和合并不会被撤回。
 
@@ -21,6 +21,6 @@
 
 ## Data and access
 
-Sign in and approve access in your own OpenClass browser session. A one-hour selection ends with the corresponding web session. Ongoing access requires separate personal consent, covers current and future eligible courses you own and survives ordinary sign-out. Access tokens last one hour. The client renews access with rotating credentials. The service retains credential digests, client and account bindings, timestamps and private fork identifiers. The AI client can receive requested course text, math, interactive component metadata and validation results, learning history and discussions. Per-course proposal permission allows edits on a private fork and an OpenClass pull request. Owners may separately delegate private diff inspection and PR decisions, and the ability to apply an exact approval. Merging changes the original course. With both permissions, an agent may review and merge the owner’s own submissions. Public proposals may be visible to others. Review changes before sending.
+Sign in and approve access in your own OpenClass browser session. A one-hour selection ends with the corresponding web session. Seven-day, thirty-day and ongoing access survive ordinary sign-out. Owners separately opt in to future courses and their permissions. Access tokens last at most one hour. The client renews access with rotating credentials. The service retains credential digests, client and account bindings, timestamps and private fork identifiers. The AI client can receive requested course text, math, interactive component metadata and validation results, learning history and discussions. Editing a private copy and submitting an OpenClass pull request require separate permissions. Owners may separately delegate private diff inspection and PR decisions, and the ability to apply an exact approval. Merging changes the original course. With both permissions, an agent may review and merge the owner’s own submissions. Public proposals may be visible to others. Review changes before sending.
 
 Revoke access on the [OpenClass authorization page](https://open-classes.com/auth/agent-access) at any time. Revocation blocks access and renewal. Password changes and signing out everywhere also invalidate ongoing access. It does not erase prior deliveries, saved forks or submissions. OpenClass keeps authorization and operation records for access management and abuse prevention. Operations older than 30 days are purged when a new grant is issued. See the [platform privacy policy](https://open-classes.com/privacy).
