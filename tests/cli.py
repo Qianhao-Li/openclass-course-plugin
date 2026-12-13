@@ -1,6 +1,7 @@
 """Exercise the public command mapping with a local fake transport."""
 
 import runpy
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -62,6 +63,35 @@ class Commands(unittest.TestCase):
         task = {"task_id": "ct_example", "state": "running", "poll_after_ms": 100}
         self.assertEqual(module["wait_for"](self.client, task, 0), task)
         self.assertFalse(self.client.sent)
+
+
+class Library(unittest.TestCase):
+    def test_versions_are_immutable_and_offline(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            c = dict(
+                kind="quiz",
+                title="Start",
+                description="Check",
+                purpose="Reasoning",
+                payload={
+                    "questions": [dict(prompt="2+1", choices=["2", "3"], answer=1, explanation="Three")]
+                },
+            )
+            library = module["library"]
+            a = library(root, ["pin"], {"component": c})["version"]
+            b = library(root, ["pin"], {"component": dict(c, title="Again")})["version"]
+            self.assertNotEqual(a, b)
+            self.assertEqual(library(root, ["show", a], {})["component"], c)
+            self.assertTrue(library(root, ["diff", a, b], {})["changes"])
+            self.assertEqual(len(library(root, ["list"], {})), 2)
+            with self.assertRaises(ValueError):
+                library(root, ["pin"], {"component": c, "repository_id": "abc"})
+            (root / (a + ".json")).write_bytes((root / (b + ".json")).read_bytes())
+            with self.assertRaises(ValueError):
+                library(root, ["show", a], {})
+            with self.assertRaises(ValueError):
+                library(root, ["show", "../x"], {})
 
 
 if __name__ == "__main__":

@@ -2,6 +2,10 @@
 """OpenClass CLI. Use the course plugin already authorized in the local Codex client."""
 
 import argparse
+import difflib
+import hashlib
+import re
+import tempfile
 import json
 import os
 import queue
@@ -227,10 +231,99 @@ def execute(client, command, data, options):
         yield result
 
 
+def component_bytes(spec):
+    """A bundle contains authored teaching components only, never target or authorization data."""
+    if not isinstance(spec, dict) or set(spec) - {"component", "companions"} or "component" not in spec:
+        raise ValueError("组件文件只能包含 component 和可选 companions。")
+    others = spec.get("companions", [])
+    if not isinstance(others, list) or len(others) > 7:
+        raise ValueError("每组最多 8 个组件。")
+    for c in [spec["component"], *others]:
+        if not isinstance(c, dict) or set(c) != {"kind", "title", "description", "purpose", "payload"}:
+            raise ValueError("组件字段不完整或含有多余的课程信息。")
+        if c["kind"] not in {"parameter", "moving_point", "curve", "quiz", "functions"} or not isinstance(
+            c["payload"], dict
+        ):
+            raise ValueError("请使用受支持的原生组件类型和结构化参数。")
+        if any(not isinstance(c[k], str) or not c[k].strip() for k in ("title", "description", "purpose")):
+            raise ValueError("每个组件都需要标题、操作说明和教学用途。")
+        if c["kind"] == "quiz":
+            items = c["payload"].get("questions")
+            if not isinstance(items, list) or not items:
+                raise ValueError("测验需要问题。")
+            for question in items:
+                choices = question.get("choices")
+                answer = question.get("answer")
+                if (
+                    not isinstance(choices, list)
+                    or len(choices) < 2
+                    or len(set(choices)) != len(choices)
+                    or type(answer) is not int
+                    or not 0 <= answer < len(choices)
+                    or not question.get("explanation")
+                ):
+                    raise ValueError("检查选项、答案索引和解析。")
+    content = json.dumps(
+        spec, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()
+    if len(content) > 65536:
+        raise ValueError("组件太大，请拆分后提交。")
+    return content
+
+
+def load_component(root, digest):
+    if not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("请使用完整的 SHA-256 版本号。")
+    path = root / (digest + ".json")
+    if path.is_symlink() or path.stat().st_size > 65536:
+        raise ValueError("无效的组件文件。")
+    spec = json.loads(path.read_bytes())
+    if hashlib.sha256(component_bytes(spec)).hexdigest() != digest:
+        raise ValueError("组件校验失败。")
+    return spec
+
+
+def library(root, args, data):
+    if args == ["pin"]:
+        content = component_bytes(data)
+        digest = hashlib.sha256(content).hexdigest()
+        root.mkdir(parents=True, mode=0o700, exist_ok=True)
+        path = root / (digest + ".json")
+        if not path.exists():
+            with tempfile.NamedTemporaryFile(dir=root, delete=False) as f:
+                temp = Path(f.name)
+                f.write(content)
+                f.flush()
+                os.fsync(f.fileno())
+            try:
+                os.link(temp, path)
+            except FileExistsError:
+                pass
+            finally:
+                temp.unlink(missing_ok=True)
+        load_component(root, digest)
+        return {"version": digest, "title": data["component"]["title"]}
+    if args == ["list"]:
+        return [
+            {"version": p.stem, "title": load_component(root, p.stem)["component"]["title"]}
+            for p in sorted(root.glob("*.json"))
+            if re.fullmatch("[a-f0-9]{64}", p.stem)
+        ]
+    if len(args) == 2 and args[0] == "show":
+        return load_component(root, args[1])
+    if len(args) == 3 and args[0] == "diff":
+        before, after = [
+            json.dumps(load_component(root, d), ensure_ascii=False, indent=2, sort_keys=True).splitlines()
+            for d in args[1:]
+        ]
+        return {"changes": list(difflib.unified_diff(before, after, args[1], args[2], lineterm=""))}
+    raise ValueError("请使用 library pin、list、show 或 diff。")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="OpenClass 课程协作。通过已授权的 Codex 插件使用。",
-        epilog="  |  ".join([*COMMANDS, "push"]),
+        epilog="  |  ".join([*COMMANDS, "push", "library pin/list/show/diff"]),
     )
     parser.add_argument("command", nargs="+")
     parser.add_argument("--input", "-i", help="JSON 文件，- 表示从标准输入读取")
@@ -239,6 +332,8 @@ def main():
     parser.add_argument("--repository")
     parser.add_argument("--lesson")
     parser.add_argument("--draft")
+    parser.add_argument("--library", type=Path, default=Path.home() / ".local/share/openclass/components")
+    parser.add_argument("--component-version")
     parser.add_argument("--all-pages", action="store_true")
     parser.add_argument("--timeout", type=float, default=os.getenv("OC_WAIT_SECONDS", "300"))
     opts = parser.parse_args()
@@ -250,6 +345,17 @@ def main():
             if opts.input == "-"
             else json.loads(Path(opts.input).read_text(encoding="utf-8"))
         )
+    if parts[0] == "library":
+        print(json.dumps(library(opts.library, parts[1:], data), ensure_ascii=False))
+        return 0
+    if opts.component_version:
+        if (
+            parts not in (["preview-component"], ["commit-component"])
+            or not isinstance(data, dict)
+            or {"component", "companions"} & data.keys()
+        ):
+            parser.error("固定版本只用于组件预览和保存，请仅传课节位置及版本信息。")
+        data.update(load_component(opts.library, opts.component_version))
     if parts[0] == "task" and len(parts) == 3:
         data["task_id"] = parts.pop()
     cmd = " ".join(parts)
@@ -266,6 +372,14 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, ValueError, TypeError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        RuntimeError,
+        subprocess.SubprocessError,
+    ) as exc:
         print(str(exc)[:280], file=sys.stderr)
         sys.exit(1)
