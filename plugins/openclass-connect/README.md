@@ -2,6 +2,12 @@
 
 本人登录 OpenClass 后，可以让 Codex 检查课程，在私有副本中修订文字和公式、加入交互板书。每门课可以把多个课节放进一份 PR，原作者既能在网页体验效果、逐节决定，也能按课程委托 Agent 处理审核与合并。
 
+## 1.7 课程协作任务
+
+每门课可以单独处理。单节修改时只创建该课节的私有副本，保留原生历史和资源。演示和配套练习可以一次保存。在 OpenClass 的「设置 → 安全 → 管理 Agent 授权」查看任务、暂停、继续或取消。回执上的任务编号仅表示已受理，完成后才能看到最终版本和 PR。服务重启后，未提交的安全步骤可恢复。已经进入写入、结果仍不确定时会提示先核实。
+
+[命令行使用指南](https://github.com/Qianhao-Li/openclass-course-plugin/blob/openclass-connect-v1.7.0/cli/README.md) · [查看和管理任务](https://open-classes.com/auth/agent-access)
+
 ## 安装与授权
 
 使用支持插件和浏览器 OAuth 回调的 Codex。已在 Codex CLI 0.177.3 的隔离环境验证插件加载和授权协议。需要已注册的 [OpenClass](https://open-classes.com/) 账号。请在你自己的电脑运行以下命令。
@@ -76,6 +82,10 @@ codex plugin add openclass-connect@openclass-plugins
 
 | 工具 | 用途 |
 | --- | --- |
+| `open_lesson_draft` | 从原版创建单课节私有副本 |
+| `get_course_task` | 查看任务和最终结果 |
+| `list_course_tasks` | 查看本次连接的任务和批次 |
+| `control_course_task` | 在安全边界暂停、继续、取消或提前重试 |
 | `list_courses` | 分页列出本人选定的全部课程及权限，按 next_offset 取下一页 |
 | `get_course` | 查看授权范围、目录、版本和修改权限，按标题查课 |
 | `read_lesson` | 分页查看板书、历史问答、文字与公式位置、交互组件和插入位置 |
@@ -103,3 +113,5 @@ codex plugin add openclass-connect@openclass-plugins
 Install the Git marketplace and the `openclass-connect@openclass-plugins` plugin with the commands above. Connect `openclass-courses` in Codex, or run `codex mcp login openclass-courses` yourself. Sign in personally. Choose courses, separate permissions for edits, proposals, reviews and merges, and a duration of one hour, seven days, thirty days or until revoked. Future courses you own have a separate opt-in row. One-hour access ends on web sign-out. The other options survive ordinary sign-out. The full-access preset still requires confirmation. Revoke the connection from [Manage access](https://open-classes.com/auth/agent-access). Changing your password or signing out everywhere also ends access.
 
 Preview corrections, sliders, moving points, graphs, zoomable curves or quizzes. Save requested edits to a private fork. Compare all changes before sending one proposal per course. A batch covers 2 to 50 changed lessons in the main branch of a direct original-language fork. Reviewers can interact with the proposal. Owners can delegate review and merge separately. Review allows approving selected lessons or rejecting and closing the entire PR. Merge applies only an exact approval. With both permissions the agent can handle the full workflow, including the owner’s submissions. Reconnect personally to select new permissions. [Data and access](PRIVACY.md)
+
+Single-lesson edits can use a private lesson draft. Include a stable operation_id to receive a durable receipt and an optional batch_id to group independent courses. Check get_course_task before starting a dependent operation. A receipt does not mean a PR has been submitted. Inspect interrupted writes before any retry.

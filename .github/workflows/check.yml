@@ -17,7 +17,9 @@ jobs:
         with:
           node-version: '24'
       - name: Check both catalogs and plugin metadata
-        run: python3 tests/catalogs.py
+        run: |
+          python3 tests/catalogs.py
+          python3 tests/cli.py
       - name: Install public runtime
         run: python3 plugins/openclass/skills/openclass-course/scripts/course.py setup
       - name: Create, reopen and convert a synthetic course

@@ -7,6 +7,8 @@
 
 ## Agent的自动管理 · Remote course collaboration
 
+支持单课节副本、批量后台任务、演示与测验一次保存、PR 审核和合并。可使用 [oc 命令行工具](cli/README.md) 通过本人已授权的 Codex 连接跟踪任务。
+
 ```sh
 codex plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plugin.git
 codex plugin add openclass-connect@openclass-plugins

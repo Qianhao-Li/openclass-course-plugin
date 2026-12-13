@@ -1,7 +1,7 @@
 {
   "name": "openclass-connect",
-  "version": "1.6.0",
-  "description": "本人登录 OpenClass，按课程分配编辑、提案、审核和合并权限。可选以后新增的自有课程及授权期限。",
+  "version": "1.7.0",
+  "description": "在 OpenClass 本人授权范围内按课节修订、批量跟踪课程任务，提交、审核和合并 PR。",
   "homepage": "https://open-classes.com/",
   "author": {
     "name": "Qianhao-Li"
@@ -18,8 +18,8 @@
   "license": "MIT",
   "interface": {
     "displayName": "Agent的自动管理",
-    "shortDescription": "按授权修订 OpenClass 课程、审核和合并 PR",
-    "longDescription": "在同一页面选择课程、以后新增课程的权限和有效期。默认只读 1 小时，可选 7 天、30 天或长期。可一键填入全部自有课程和全部权限，核对后由本人确认。合并可能直接改变公开内容。可随时撤销。",
+    "shortDescription": "按课节修改、跟踪任务和处理课程 PR",
+    "longDescription": "本人登录授权后，可创建单课节私有副本，预览并一次保存演示与测验。按批次查询、暂停或取消任务，跟踪 PR、审批与合并。合并权限可能直接修改原课。可随时撤销授权。",
     "category": "Education & Research",
     "developerName": "Qianhao-Li",
     "websiteURL": "https://open-classes.com/",
