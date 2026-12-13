@@ -2,7 +2,7 @@
 
 | 插件 | 用途 | 客户端 |
 | --- | --- | --- |
-| [Agent的自动管理](plugins/openclass-connect/README.md) | 本人登录后临时选课或长期授权所有自有课，委托 Agent 编辑、投稿、审核与合并 | Codex |
+| [Agent的自动管理](plugins/openclass-connect/README.md) | 本人登录后选择课程、权限和有效期，委托 Agent 编辑、投稿、审核与合并 | Codex |
 | [OpenClass Course](#openclass-course) | 从教材制作本地课程文件和教学问答 | Codex、Claude Code |
 
 ## Agent的自动管理 · Remote course collaboration
@@ -12,13 +12,13 @@ codex plugin marketplace add https://github.com/Qianhao-Li/openclass-course-plug
 codex plugin add openclass-connect@openclass-plugins
 ```
 
-已有这个 Git 插件源时，先运行 `codex plugin marketplace upgrade openclass-plugins`，再执行上面第二行。安装后在 Codex 连接 `openclass-courses`，或由本人运行 `codex mcp login openclass-courses`。请本人在 OpenClass 官网登录、核对范围并确认。默认按课临时授权一小时，可包含、排除或全选，数量不限。也可选择「全部自有课程 · 长期全权」，同时授权现有和以后新增的合资格自有课程，随时可撤销。
+已有这个 Git 插件源时，先运行 `codex plugin marketplace upgrade openclass-plugins`，再执行上面第二行。安装后在 Codex 连接 `openclass-courses`，或由本人运行 `codex mcp login openclass-courses`。请本人在 OpenClass 官网登录、核对范围并确认。可包含、排除或全选现有课程，单独设置以后新增课程的权限。有效期可选 1 小时、7 天、30 天或长期。也可选择「全部自有课程 · 长期全权」，同时授权现有和以后新增的合资格自有课程，随时可撤销。
 
 > 在已授权的四门课中各找一处适合交互演示的内容，说明学生该操作什么、能学到什么。先给方案，暂不保存。
 
 [协作插件安装与使用 / Setup and examples](plugins/openclass-connect/README.md) · [权限说明 / Privacy](plugins/openclass-connect/PRIVACY.md) · [管理授权 / Manage access](https://open-classes.com/auth/agent-access)
 
-In Codex, connect the server and personally sign in to OpenClass. Choose a one-hour selection or explicitly grant ongoing full access to all eligible courses you own, including future courses. You can review text and math, add interactive exercises in private forks and propose multiple lessons in one PR per course. The owner can also delegate PR review and merging separately for each course.
+In Codex, connect the server and personally sign in to OpenClass. Choose individual rights and a duration of one hour, seven days, thirty days or until revoked. Future courses you own can have their own permissions. You can review text and math, add interactive exercises in private forks and propose multiple lessons in one PR per course. The owner can also delegate PR review and merging separately for each course.
 
 ## OpenClass Course
 
