@@ -30,3 +30,18 @@ oc task cancel "$TASK"
 - 文字或公式用 preview 和 commit。revert 仅生成反向修改预览，需要最新 revision、path 和原改动的 before、after，随后仍需明确提交。branch 与 fork 都创建独立的私有课节副本。
 - pr review、approve、reject、merge 和 revise 对应同名 MCP 操作，使用 -i 输入相应参数。审批必须核对最新 PR 版本、全部审核证据和目标版本。合并会修改原课。
 - push 是批量提交独立任务的入口。使用 `oc push --batch four-lessons -i tasks.json`，文件为数组，每项包含 tool、operation_id 和 arguments。每项的 arguments 都必须有 repository_id。不同课程独立完成，部分成功时使用相同批次和编号查询或恢复。一次批次内只提交没有前后依赖的步骤，不批量批准或合并。
+
+## 在不同课程中复用交互内容
+
+只把自己创作或有权复用的组件放进本地库。输入 JSON 仅包含 component 和可选 companions。位置、课程、账号和授权参数不属于组件包。
+
+```sh
+oc library pin -i model-and-quiz.json
+oc library list
+oc library show "$VERSION"
+oc library diff "$VERSION" "$NEXT_VERSION"
+oc preview-component --component-version "$VERSION" --repository "$REPO" --lesson "$LESSON" --draft "$DRAFT" --operation example-preview -i location.json
+oc commit-component --component-version "$VERSION" --repository "$REPO" --lesson "$LESSON" --draft "$DRAFT" --operation example-save -i checked-location.json
+```
+
+每个版本由 SHA-256 标识，默认保存在本机 ~/.local/share/openclass/components。可通过 --library 指定独立目录。更新时再次 pin 得到新版本，再 diff 对照。换课时用相同组件版本和新课自己的位置、授权和预览编号。新版本只在本人选择应用后进入相应的课程副本，库中操作不会修改已发布课程。服务端预览仍须校验组件和读数。
