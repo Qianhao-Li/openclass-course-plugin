@@ -1,7 +1,7 @@
 {
   "name": "openclass",
-  "description": "Create interactive OpenClass courses from books, notes and GitHub projects. Choose which citations learners see and inspect RIDOC teaching sequences.",
-  "version": "1.2.0",
+  "description": "Create teacher-led OpenClass lessons with interactive boards, focused student follow-ups, worked answers and selectable citations.",
+  "version": "1.3.0",
   "author": {
     "name": "Qianhao-Li"
   },
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "OpenClass Course",
     "shortDescription": "Build interactive courses",
-    "longDescription": "Map materials to lessons. Confirm which sources to show, with separate choices for questions, answers, solutions and diagrams. Build courses with interactive boards and guided questions. Read RIDOC in learning order or export an Agent Package. Desktop authoring needs local command execution, Git, Python 3.13+, Node.js 22.19+ and npm on macOS, Linux or WSL2. Setup downloads public dependencies and Chromium. Files stay local by default.",
+    "longDescription": "Build courses from books, notes or GitHub projects. Explain each board section first, answer targeted student questions and close with a recap. Choose learner-visible citations, read RIDOC in learning order and export Agent Packages. Desktop authoring needs local command execution, Git, Python 3.13+, Node.js 22.19+ and npm on macOS, Linux or WSL2. Setup downloads public dependencies and Chromium. Files stay local by default.",
     "category": "Education & Research",
     "capabilities": [],
     "defaultPrompt": [

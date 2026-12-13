@@ -24,13 +24,13 @@ In Codex, connect the server and personally sign in to OpenClass. Choose individ
 
 ## OpenClass Course
 
-[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/download/v1.2.0/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
+[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/download/v1.3.0/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
 
 用 Codex 或 Claude Code 把你有权使用的教材、讲义和练习做成可编辑的 OpenClass 课程。每课有完整板书、逐段讲解、难点追问和总结。已有课程可查看分支上的教学顺序，也能导出跨 Agent 使用的交换包。
 
 Build editable OpenClass courses from your own teaching materials. The plugin includes a skill for authoring interactive boards, inspecting RIDOC teaching sequences and exporting Agent Packages. Install it from this GitHub repository using your client's plugin commands.
 
-## 1 · 安装制课插件 / Install OpenClass Course 1.2.0
+## 1 · 安装制课插件 / Install OpenClass Course 1.3.0
 
 先装好 Git 和你要用的客户端，打开终端，只运行对应的一行。支持 macOS、Linux 和 Windows 的 WSL2 环境。插件使用本地命令，需要带有 `plugin` 子命令的客户端。可先用 `codex plugin --help` 或 `claude plugin --help` 检查。
 
@@ -94,6 +94,16 @@ The ZIP contains only the course authoring plugin. Its separate local catalog ca
 如果只给了两本独立教材并说“帮我制课”，Agent 会先问是分开、融合还是指定主教材。回答后在同一对话继续。已确认编排和出处后即可批量制作。项目地址使用 HTTPS 仓库根链接或本地目录。首次获取链接需要联网，仅读取授权快照中的支持文件，不运行项目代码。扫描件由 Agent 查看原页，受限或缺失的资料会单列说明。
 
 Attach your files or provide a GitHub repository and say what learners should achieve. No prebuilt syllabus or platform upload is required. The agent checks the original hierarchy, asks about consequential ambiguity, then maps the smallest teachable units to lessons. Ask for separate courses, one integrated course, a primary source with supplements or a custom path. For an outline only, say so explicitly.
+
+### 先讲后问 / Teach first, then follow up
+
+新课按板书从上到下逐项讲解。老师先把当前一步讲清，再由预设学生针对误解、推理、边界或应用提出问题，老师随即解答。需要时连续追问，简单项可以直接往下讲，末尾由老师归纳全课。主讲不需要学生先发问。原有课包保持原样。
+
+> 按板书顺序教我这节课。先讲清每一步，遇到容易误解的地方，让学生提出具体疑问，再用例子或反例解答。
+
+The teacher opens each board section. A student may then ask one or more targeted questions about the reasoning, an assumption or a counterexample. Each is answered before the next section. A recap ends the lesson. Existing courses retain their original exchanges.
+
+[讲课顺序与课稿示例 / Teaching guide](plugins/openclass/skills/openclass-course/references/teaching.md)
 
 ### 出处由创作者决定 / Choose which sources learners see
 
