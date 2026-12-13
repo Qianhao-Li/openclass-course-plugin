@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openclass",
-  "version": "1.1.0",
-  "description": "Plan interactive courses from books, notes or GitHub projects, build one lesson per learning objective and inspect RIDOC teaching sequences.",
+  "version": "1.2.0",
+  "description": "Create interactive OpenClass courses from books, notes and GitHub projects. Choose which citations learners see and inspect RIDOC teaching sequences.",
   "author": {
     "name": "Qianhao-Li"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "OpenClass Course",
         "shortDescription": "Build interactive courses",
-        "longDescription": "Start with materials and a goal. Map the source structure, clarify ambiguous choices, then build separate, combined or paired courses with interactive boards, examples and guided questions. Read a RIDOC course in learning order or export an Agent Package. Desktop authoring needs local command execution, Git, Python 3.13+, Node.js 22.19+ and npm on macOS, Linux or WSL2. Setup downloads public dependencies and Chromium. Files stay local by default.",
+        "longDescription": "Map materials to lessons. Confirm which sources to show, with separate choices for questions, answers, solutions and diagrams. Build courses with interactive boards and guided questions. Read RIDOC in learning order or export an Agent Package. Desktop authoring needs local command execution, Git, Python 3.13+, Node.js 22.19+ and npm on macOS, Linux or WSL2. Setup downloads public dependencies and Chromium. Files stay local by default.",
         "category": "Education & Research",
         "capabilities": [],
         "defaultPrompt": [

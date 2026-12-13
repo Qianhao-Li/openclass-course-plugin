@@ -1,7 +1,7 @@
 {
   "name": "openclass",
-  "description": "Plan interactive courses from books, notes or GitHub projects, build one lesson per learning objective and inspect RIDOC teaching sequences.",
-  "version": "1.1.0",
+  "description": "Create interactive OpenClass courses from books, notes and GitHub projects. Choose which citations learners see and inspect RIDOC teaching sequences.",
+  "version": "1.2.0",
   "author": {
     "name": "Qianhao-Li"
   },

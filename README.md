@@ -22,13 +22,13 @@ In Codex, connect the server and personally sign in to OpenClass. Choose individ
 
 ## OpenClass Course
 
-[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/download/v1.1.0/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
+[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/download/v1.2.0/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
 
 用 Codex 或 Claude Code 把你有权使用的教材、讲义和练习做成可编辑的 OpenClass 课程。每课有完整板书、逐段讲解、难点追问和总结。已有课程可查看分支上的教学顺序，也能导出跨 Agent 使用的交换包。
 
 Build editable OpenClass courses from your own teaching materials. The plugin includes a skill for authoring interactive boards, inspecting RIDOC teaching sequences and exporting Agent Packages. Install it from this GitHub repository using your client's plugin commands.
 
-## 1 · 安装制课插件 / Install OpenClass Course 1.1.0
+## 1 · 安装制课插件 / Install OpenClass Course 1.2.0
 
 先装好 Git 和你要用的客户端，打开终端，只运行对应的一行。支持 macOS、Linux 和 Windows 的 WSL2 环境。插件使用本地命令，需要带有 `plugin` 子命令的客户端。可先用 `codex plugin --help` 或 `claude plugin --help` 检查。
 
@@ -89,9 +89,21 @@ The ZIP contains only the course authoring plugin. Its separate local catalog ca
 - **项目学习**　“按这个 GitHub 教学仓库的课程顺序制作全套课。”对软件项目可以指定“沿调用链讲清实现，并用测试验证每一步。”
 - **先看规划**　“只给我课表、预计课数和来源位置，先不写课。”
 
-如果只给了两本独立教材并说“帮我制课”，Agent 会先问是分开、融合还是指定主教材。回答后在同一对话继续。明确的要求直接执行。项目地址使用 HTTPS 仓库根链接或本地目录。首次获取链接需要联网，仅读取授权快照中的支持文件，不运行项目代码。扫描件由 Agent 查看原页，受限或缺失的资料会单列说明。
+如果只给了两本独立教材并说“帮我制课”，Agent 会先问是分开、融合还是指定主教材。回答后在同一对话继续。已确认编排和出处后即可批量制作。项目地址使用 HTTPS 仓库根链接或本地目录。首次获取链接需要联网，仅读取授权快照中的支持文件，不运行项目代码。扫描件由 Agent 查看原页，受限或缺失的资料会单列说明。
 
 Attach your files or provide a GitHub repository and say what learners should achieve. No prebuilt syllabus or platform upload is required. The agent checks the original hierarchy, asks about consequential ambiguity, then maps the smallest teachable units to lessons. Ask for separate courses, one integrated course, a primary source with supplements or a custom path. For an outline only, say so explicitly.
+
+### 出处由创作者决定 / Choose which sources learners see
+
+制课前，Agent 会确认学生应看到哪些出处。已经说清的选择会直接采用。只说“部分显示”时，Agent 会追问具体内容。题干、答案和解析可以分开处理，也可以限定书名、页码、题号、章节或图表。
+
+- **全部显示**　“各段标明参考资料，题目、答案、解析分别标明对应的书名和页码。”
+- **部分显示**　“只给《五三高考》的题干标书名和页码，答案与解析照常讲，不标出处。”
+- **不显示**　“学生看到的课里不标任何出处。备课时照常核对原题和答案。”
+
+The agent confirms whether learners should see all, selected or no citations. For a partial choice, specify the content and details to show. For example, cite the book and page for questions only. Answer keys and solution notes remain available for author verification without exposing their locations to learners. Keep the author workspace private.
+
+[出处规则与课稿示例 / Citation examples](plugins/openclass/skills/openclass-course/references/citations.md)
 
 [资料分析与规划示例 / Planning examples](plugins/openclass/skills/openclass-course/references/planning.md)
 

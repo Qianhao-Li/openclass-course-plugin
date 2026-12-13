@@ -41,7 +41,7 @@ for key in [".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json
     files[key] = catalog(key)
 doc = (ROOT / "README.md").read_text(encoding="utf-8")
 files["README.md"] = ("# OpenClass Course\n\n" + doc[doc.index("### 从 ZIP 安装"):]).encode()
-for script in ("structure", "planning", "course"):
+for script in ("structure", "planning", "course", "citations"):
     assert f"plugins/openclass/skills/openclass-course/scripts/{script}.py" in files
 with zipfile.ZipFile(archive, "w") as output:
     for name, body in sorted(files.items()):
