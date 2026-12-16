@@ -7,8 +7,8 @@
     {
       "name": "openclass",
       "source": "./plugins/openclass",
-      "description": "Create teacher-led interactive lessons, independently review them against their sources and verify revisions before packaging.",
-      "version": "1.4.0",
+      "description": "Create and independently review interactive lessons from books, problem sets or goals. Organize modules by prerequisites and add topic tags to every lesson title.",
+      "version": "1.5.0",
       "category": "education"
     }
   ],

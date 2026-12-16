@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openclass",
-  "version": "1.4.0",
-  "description": "Create teacher-led interactive lessons, independently review them against their sources and verify revisions before packaging.",
+  "version": "1.5.0",
+  "description": "Create and independently review interactive lessons from books, problem sets or goals. Organize modules by prerequisites and add topic tags to every lesson title.",
   "author": {
     "name": "Qianhao-Li"
   },
@@ -15,7 +15,7 @@
         "category": "Education & Research",
         "capabilities": [],
         "defaultPrompt": [
-          "Use my notes and practice set to build two OpenClass lessons with interactive boards and worked answers.",
+          "Use my problem sets to plan a sequence, teach each method and tag each lesson. Review the course before delivery.",
           "Show the lesson order in my RIDOC course and walk me through the first lesson's active branch.",
           "Convert this RIDOC course to an Agent Package, keep the original and check the saved teaching sequence."
         ],

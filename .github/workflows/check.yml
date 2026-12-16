@@ -32,3 +32,5 @@ jobs:
         run: python3 tests/teaching.py
       - name: Verify independent review, revisions and version checks
         run: python3 tests/review_flow.py
+      - name: Check problem sets, goal planning and tagged modules
+        run: python3 tests/design.py
