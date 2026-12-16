@@ -24,13 +24,13 @@ In Codex, connect the server and personally sign in to OpenClass. Choose individ
 
 ## OpenClass Course
 
-[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/download/v1.3.0/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
+[下载制课插件 / Course ZIP](https://github.com/Qianhao-Li/openclass-course-plugin/releases/download/v1.4.0/openclass-course-plugin.zip) · [OpenClass](https://open-classes.com/) · [使用教程 / Guide](https://open-classes.com/plugin) · [MIT](LICENSE)
 
 用 Codex 或 Claude Code 把你有权使用的教材、讲义和练习做成可编辑的 OpenClass 课程。每课有完整板书、逐段讲解、难点追问和总结。已有课程可查看分支上的教学顺序，也能导出跨 Agent 使用的交换包。
 
 Build editable OpenClass courses from your own teaching materials. The plugin includes a skill for authoring interactive boards, inspecting RIDOC teaching sequences and exporting Agent Packages. Install it from this GitHub repository using your client's plugin commands.
 
-## 1 · 安装制课插件 / Install OpenClass Course 1.3.0
+## 1 · 安装制课插件 / Install OpenClass Course 1.4.0
 
 先装好 Git 和你要用的客户端，打开终端，只运行对应的一行。支持 macOS、Linux 和 Windows 的 WSL2 环境。插件使用本地命令，需要带有 `plugin` 子命令的客户端。可先用 `codex plugin --help` 或 `claude plugin --help` 检查。
 
@@ -80,6 +80,16 @@ ZIP 仅包含制课插件，插件源名为 `openclass-course-local`。若已有
 
 The ZIP contains only the course authoring plugin. Its separate local catalog can coexist with a connector-only installation. Choose one installation method for course authoring. For ZIP updates, replace the extracted course files in the original location and update the plugin from that catalog.
 
+## 1.4.0 · 逐课独立审阅 / Independent lesson review
+
+写课 Agent 先讲解每段板书，再回答针对难点的追问。另一位审阅者先读原件，独立列出题目、小问和预期答案，随后逐段核对讲解、解法、图表和控件。发现缺漏就返修，下一轮复查每条意见。更新课稿、来源或图形后，受影响的课需重新审阅。
+
+正式打包需要宿主安排独立 Agent 或另一位协作者。暂时无法安排时，请保留待审预览和作者工作目录，之后从原目录续审。仅向学生分享成品。脚本检查记录和内容版本，审阅身份由宿主确认。详见[逐课审阅与返修](plugins/openclass/skills/openclass-course/references/review.md)。
+
+An independent reviewer builds an inventory from the original materials before opening the draft. The reviewer checks each explanation, solution and interactive visual. After revisions, the reviewer verifies the fixes against the source. Only approved lesson versions enter the final package. The host assigns a separate agent or collaborator. Without a reviewer, keep the preview and private workspace for later review. [Review workflow](plugins/openclass/skills/openclass-course/references/review.md).
+
+> 把第一节讲义和配套练习做成一节互动课。逐段先讲后问，隐藏所有出处。请独立审阅每个小问和演示，修订后复审，再交付 .ridoc。
+
 ## 从零开始制作课程 / Start with your materials
 
 提供资料和一句需求即可，无需 OpenClass 账号或预制目录。Agent 先看教材目录和正文、项目 README 与教学文件，再按实际教学小节列出课表。没有教学目录时，Agent 会根据内容和学习目标组织课程。原件目录和课程计划分开保存，每课可追溯至原页或项目文件。
@@ -127,9 +137,9 @@ Full course authoring requires Python 3.13+, Node.js 22.19+, npm and Git. On fir
 
 在 Codex 中选 `$openclass:openclass-course`，或在 Claude Code 中选 `/openclass-course`。附上讲义、练习和答案，写明读者、范围和要求。可以直接这样说。
 
-> 给刚学运动学的高中生讲第一节。先讲概念，再做对应练习。让学生拖动时间轴、改变加速度，解释图像和位移的关系。逐题讲解，最后给我一份本地 RIDOC 课程包。
+> 给刚学运动学的高中生讲第一节。先讲概念，再做对应练习。让学生拖动时间轴、改变加速度，解释图像和位移的关系。逐题讲解，独立审阅并修正后，给我本地 RIDOC 课程包。
 
-> Use the first chapter and its matching exercises. Teach the graphs with an interactive slider. Include a worked solution for each question and save a local RIDOC course.
+> Use the first chapter and its matching exercises. Teach the graphs with an interactive slider. Include a worked solution for each question and save a local RIDOC course after independent review.
 
 阅读时可直接说“按学习顺序讲解这份 .ridoc 的第一课”。交换时可说“保留原件，另存为 .agentpkg 并校验转换结果”。
 

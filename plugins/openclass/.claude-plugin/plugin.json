@@ -1,7 +1,7 @@
 {
   "name": "openclass",
-  "description": "Create teacher-led OpenClass lessons with interactive boards, focused student follow-ups, worked answers and selectable citations.",
-  "version": "1.3.0",
+  "description": "Create teacher-led interactive lessons, independently review them against their sources and verify revisions before packaging.",
+  "version": "1.4.0",
   "author": {
     "name": "Qianhao-Li"
   },

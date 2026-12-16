@@ -25,6 +25,8 @@ for icon in ["logo", "logoDark", "composerIcon", "composerIconDark"]:
 skill = plugin / "skills/openclass-course"
 assert "name: openclass-course" in (skill / "SKILL.md").read_text()
 assert (skill / "scripts/course.py").is_file()
+for name in ("scripts/review.py", "references/review.md"):
+    assert (skill / name).is_file()
 print("Both catalogs point to the same OpenClass Course release.")
 
 agents = [p for p in codex["plugins"] if p["name"] == "openclass-connect"]
